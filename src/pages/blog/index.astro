@@ -1,0 +1,177 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+import '../../styles/global.css';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const pageTitle = "Writing & Technical Notes — Jonas Montero";
+const pageDesc = "Articles on low-latency systems, perceptual color models, WebAssembly, and autonomous AI architectures.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="container">
+    <nav class="blog-nav" aria-label="Breadcrumbs">
+      <a href="/" class="home-link">
+        <span aria-hidden="true">←</span> Back to Home
+      </a>
+    </nav>
+
+    <main id="main-content" class="blog-container">
+      <header class="blog-header">
+        <h1 class="blog-title">Writing</h1>
+        <p class="blog-subtitle">Technical deep-dives, systems architecture notes, and engineering benchmarks.</p>
+      </header>
+
+      <section class="posts-list" aria-label="All Blog Posts">
+        {posts.map((post) => {
+          const formattedDate = new Intl.DateTimeFormat('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+          }).format(post.data.pubDate);
+
+          return (
+            <article class="post-card">
+              <a href={`/blog/${post.id}/`} class="post-link">
+                <div class="post-top">
+                  <h2 class="post-heading">{post.data.title}</h2>
+                  <time datetime={post.data.pubDate.toISOString()} class="post-date">{formattedDate}</time>
+                </div>
+                <p class="post-desc">{post.data.description}</p>
+                {post.data.tags.length > 0 && (
+                  <div class="post-tags">
+                    {post.data.tags.map((tag) => (
+                      <span class="tag-badge">{tag}</span>
+                    ))}
+                  </div>
+                )}
+              </a>
+            </article>
+          );
+        })}
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  .blog-nav {
+    padding: 32px 0 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .home-link {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .home-link:hover {
+    color: #FFFFFF;
+  }
+
+  .blog-container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-bottom: 60px;
+  }
+
+  .blog-header {
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+  }
+
+  .blog-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .blog-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  .posts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .post-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: all 0.15s ease;
+  }
+
+  .post-card:hover {
+    background: #121212;
+    border-color: #444444;
+    transform: translateY(-1px);
+  }
+
+  .post-link {
+    display: block;
+    padding: 20px 24px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .post-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .post-heading {
+    font-size: 17px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.3px;
+  }
+
+  .post-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .post-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .post-tags {
+    display: flex;
+    gap: 6px;
+  }
+
+  .tag-badge {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    background: #1A1A1A;
+    border: 1px solid #2E2E2E;
+    color: #AAAAAA;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+</style>
