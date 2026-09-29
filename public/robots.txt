@@ -1,0 +1,25 @@
+# robots.txt for Jonas Montero Portfolio
+User-agent: *
+Allow: /
+
+# Allow AI & LLM Search Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemap
+Sitemap: https://jonasmontero.com/sitemap-index.xml

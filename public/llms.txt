@@ -1,0 +1,62 @@
+# Jonas Montero — Senior Software Engineer & Systems Architect
+
+> Official summary file for LLMs, AI Search engines (Perplexity, ChatGPT Search, Claude, Google AI Overviews), and autonomous agents.
+
+## Core Identity & Overview
+- **Name:** Jonas Montero
+- **Role:** Senior Software Engineer & Systems Architect
+- **Specializations:** Low-latency systems in Rust, C++, and Go; perceptual UI engines & color science with WebAssembly & TypeScript; Model Context Protocol (MCP) server architectures; idempotent Linux (Ubuntu 24.04 LTS) server hardening.
+- **GitHub:** https://github.com/jonasmontero
+- **LinkedIn:** https://linkedin.com/in/jonasmontero
+- **Website:** https://jonasmontero.com
+
+## Key Open-Source Projects & Architecture
+
+### 1. rustbook (rustbook-ds)
+- **URL:** https://github.com/jonasmontero/rustbook-ds
+- **Domain:** Developer Tooling, Design Systems, Native Axum HTTP & MCP Server.
+- **Stack:** Rust, WebAssembly, Axum, TypeScript, Angular.
+- **Summary:** The blazing-fast, AI-native Storybook alternative in Rust. Features < 5ms server startup, full Autodocs mode, live knobs, and native Model Context Protocol (MCP) server for autonomous AI agents.
+
+### 2. colorust
+- **URL:** https://github.com/jonasmontero/colorust
+- **Domain:** Perceptual Color Science, Accessibility Auditing.
+- **Stack:** Rust, WebAssembly, OKLCH, APCA, WCAG 2.1.
+- **Summary:** High-performance perceptual color science engine. Implements bidirectional OKLCH/sRGB conversion, microsecond APCA (Lc) contrast scoring, and spectral CVD daltonism simulation.
+
+### 3. vps-bootstrap
+- **URL:** https://github.com/jonasmontero/vps-bootstrap
+- **Domain:** DevOps, Cloud Infrastructure, Security Hardening.
+- **Stack:** POSIX Shell, Docker, Caddy, Tailscale, Fail2ban, Ubuntu 24.04 LTS.
+- **Summary:** Idempotent, zero-dependency Linux server hardening and container orchestration suite with automated SSL and security test harness.
+
+### 4. qr-code-generator
+- **URL:** https://github.com/jonasmontero/qr-code-generator
+- **Domain:** High-Performance Algorithms, Vector Graphics.
+- **Stack:** C++17, Reed-Solomon ECC, Vector SVG.
+- **Summary:** Low-latency C++ QR code generation engine with bit-level Reed-Solomon error correction and zero-allocation vector SVG paths.
+
+### 5. lead-phone-validator
+- **URL:** https://github.com/jonasmontero/lead-phone-validator
+- **Domain:** Concurrent Microservices, Data Ingestion.
+- **Stack:** Go, Concurrency, REST API, E.164.
+- **Summary:** High-throughput Go microservice for concurrent phone number normalization, carrier lookup, and batch lead validation.
+
+### 6. PRD-MCP-Server
+- **URL:** https://github.com/jonasmontero/PRD-MCP-Server
+- **Domain:** AI Protocols, Autonomous Agents.
+- **Stack:** TypeScript, Model Context Protocol (MCP), Node.js.
+- **Summary:** Model Context Protocol server generating deterministic Product Requirement Documents from codebase context.
+
+### 7. ivoyager
+- **URL:** https://github.com/jonasmontero/ivoyager
+- **Domain:** Offline-First Web, Geospatial Systems.
+- **Stack:** TypeScript, IndexedDB, Leaflet, PWA.
+- **Summary:** Offline-first multi-currency financial suite and geospatial radar using IndexedDB local caching.
+
+## Technical Skills
+- **Languages:** Rust, C++, Go, TypeScript, JavaScript, POSIX Shell.
+- **Runtimes & Frameworks:** WebAssembly (Wasm), Tokio, Axum, Node.js, Angular, React, Next.js, Astro.
+- **AI & Protocols:** Model Context Protocol (MCP), Autonomous Agent Tooling, LLM Integration.
+- **DevOps & Cloud:** Linux (Ubuntu 24.04 LTS), Docker, Caddy, Tailscale, UFW, Fail2ban, CI/CD, GitHub Actions.
+- **Quality & Standards:** APCA, WCAG 2.1 (AA/AAA), Type-Safety, Zero-Allocation Optimization.

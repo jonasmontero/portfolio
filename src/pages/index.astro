@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import HeroBio from '../components/HeroBio.astro';
+import BentoStats from '../components/BentoStats.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import ArchitectureTimeline from '../components/ArchitectureTimeline.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const pageTitle = "Jonas Montero — Senior Software Engineer & Systems Architect";
+const pageDesc = "Senior Software Engineer & Systems Architect specializing in Rust, C++, Go, WebAssembly, and the Model Context Protocol (MCP).";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="container">
+    <Header />
+    <main id="main-content">
+      <HeroBio />
+      <BentoStats />
+      <ProjectsSection />
+      <ArchitectureTimeline />
+    </main>
+    <Footer />
+  </div>
+</Layout>

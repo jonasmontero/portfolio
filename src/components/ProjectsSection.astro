@@ -1,0 +1,276 @@
+---
+interface Project {
+  name: string;
+  category: 'rust' | 'go-cpp' | 'ts';
+  flag?: string;
+  description: string;
+  stack: string;
+  url: string;
+}
+
+const projects: Project[] = [
+  {
+    name: "rustbook",
+    category: "rust",
+    flag: "Flagship",
+    description: "The blazing-fast, AI-native Storybook alternative built with Rust, Axum, and WebAssembly with native MCP protocol.",
+    stack: "Rust • Wasm • Axum • MCP",
+    url: "https://github.com/jonasmontero/rustbook-ds"
+  },
+  {
+    name: "colorust",
+    category: "rust",
+    flag: "Color Science",
+    description: "Microsecond perceptual color science engine, OKLCH space conversions, and APCA / WCAG 2.1 contrast algorithms.",
+    stack: "Rust • OKLCH • APCA",
+    url: "https://github.com/jonasmontero/colorust"
+  },
+  {
+    name: "vps-bootstrap",
+    category: "go-cpp",
+    description: "Idempotent, zero-dependency Ubuntu 24.04 LTS server hardening, UFW, Fail2ban, and container orchestration suite.",
+    stack: "POSIX Shell • Docker • Caddy",
+    url: "https://github.com/jonasmontero/vps-bootstrap"
+  },
+  {
+    name: "qr-code-generator",
+    category: "go-cpp",
+    description: "Low-latency C++ QR Code generation engine with bit-level Reed-Solomon ECC and zero-allocation vector SVG paths.",
+    stack: "C++17 • Algorithms • Vector SVG",
+    url: "https://github.com/jonasmontero/qr-code-generator"
+  },
+  {
+    name: "lead-phone-validator",
+    category: "go-cpp",
+    description: "High-throughput Go microservice for concurrent E.164 phone normalization, carrier lookup, and lead validation.",
+    stack: "Go • Concurrency • Microservice",
+    url: "https://github.com/jonasmontero/lead-phone-validator"
+  },
+  {
+    name: "PRD-MCP-Server",
+    category: "ts",
+    description: "Model Context Protocol server connecting codebase architectural context directly to autonomous AI agent workflows.",
+    stack: "TypeScript • MCP • AI Tools",
+    url: "https://github.com/jonasmontero/PRD-MCP-Server"
+  },
+  {
+    name: "ivoyager",
+    category: "ts",
+    description: "Offline-first multi-currency financial suite and geospatial radar using IndexedDB cache and PWA architecture.",
+    stack: "TypeScript • PWA • Leaflet",
+    url: "https://github.com/jonasmontero/ivoyager"
+  }
+];
+---
+
+<section class="projects-section" aria-labelledby="projects-heading">
+  <div class="filter-bar">
+    <h2 id="projects-heading" class="section-title">Projects</h2>
+    <div class="filter-tabs" role="tablist" aria-label="Filter projects by technology">
+      <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+        All ({projects.length})
+      </button>
+      <button type="button" class="filter-btn" data-filter="rust" role="tab" aria-selected="false">
+        Rust
+      </button>
+      <button type="button" class="filter-btn" data-filter="go-cpp" role="tab" aria-selected="false">
+        Go & C++
+      </button>
+      <button type="button" class="filter-btn" data-filter="ts" role="tab" aria-selected="false">
+        TypeScript & MCP
+      </button>
+    </div>
+  </div>
+
+  <div class="projects-list" id="projectsList">
+    {projects.map((proj) => (
+      <article class="project-card" data-category={proj.category}>
+        <a href={proj.url} target="_blank" rel="noopener noreferrer" class="project-row">
+          <div class="project-info">
+            <h3 class="project-name">
+              {proj.name}
+              {proj.flag && <span class="tag-badge">{proj.flag}</span>}
+            </h3>
+            <p class="project-desc">{proj.description}</p>
+          </div>
+          <div class="project-right">
+            <span class="tech-pill">{proj.stack}</span>
+            <span class="arrow-icon" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  // Zero-dependency client-side filter
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.project-card');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+
+      const filter = btn.getAttribute('data-filter');
+
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        if (filter === 'all' || cat === filter) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .projects-section {
+    margin-bottom: 50px;
+  }
+
+  .filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-btn:hover {
+    color: var(--text);
+    background: #111111;
+  }
+
+  .filter-btn.active {
+    color: #000000;
+    background: #FFFFFF;
+  }
+
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .project-card {
+    display: block;
+  }
+
+  .project-row {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.15s ease;
+    gap: 16px;
+  }
+
+  .project-row:hover {
+    background: #121212;
+    border-color: #444444;
+    transform: translateY(-1px);
+  }
+
+  .project-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.45;
+  }
+
+  .tag-badge {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    background: #1A1A1A;
+    border: 1px solid #2E2E2E;
+    color: #AAAAAA;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .project-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  .tech-pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .arrow-icon {
+    color: var(--text-subtle);
+    font-size: 14px;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  .project-row:hover .arrow-icon {
+    color: #FFFFFF;
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 640px) {
+    .project-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .project-right {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

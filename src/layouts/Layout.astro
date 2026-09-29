@@ -1,0 +1,131 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = "Jonas Montero — Senior Software Engineer & Systems Architect",
+  description = "Senior Software Engineer & Systems Architect specializing in Rust, C++, Go, WebAssembly, and the Model Context Protocol (MCP).",
+  image = "/favicon.svg",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://jonasmontero.com");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://jonasmontero.com/#person",
+      "name": "Jonas Montero",
+      "jobTitle": "Senior Software Engineer & Systems Architect",
+      "url": "https://jonasmontero.com",
+      "sameAs": [
+        "https://github.com/jonasmontero",
+        "https://linkedin.com/in/jonasmontero"
+      ],
+      "knowsAbout": [
+        "Rust",
+        "C++",
+        "Go",
+        "TypeScript",
+        "WebAssembly",
+        "Model Context Protocol (MCP)",
+        "Linux Server Hardening",
+        "Perceptual Color Science (OKLCH, APCA)",
+        "Distributed Systems"
+      ]
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://jonasmontero.com/#webpage",
+      "url": "https://jonasmontero.com",
+      "name": title,
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://jonasmontero.com/#website",
+        "url": "https://jonasmontero.com",
+        "name": "Jonas Montero Portfolio"
+      },
+      "about": {
+        "@id": "https://jonasmontero.com/#person"
+      },
+      "description": description
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "rustbook",
+      "codeRepository": "https://github.com/jonasmontero/rustbook-ds",
+      "programmingLanguage": "Rust",
+      "author": { "@id": "https://jonasmontero.com/#person" },
+      "description": "The blazing-fast, AI-native Storybook alternative in Rust & WebAssembly with native MCP."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "colorust",
+      "codeRepository": "https://github.com/jonasmontero/colorust",
+      "programmingLanguage": "Rust",
+      "author": { "@id": "https://jonasmontero.com/#person" },
+      "description": "High-performance perceptual color science engine, OKLCH color spaces, and APCA/WCAG contrast algorithms in Rust."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "vps-bootstrap",
+      "codeRepository": "https://github.com/jonasmontero/vps-bootstrap",
+      "programmingLanguage": "Shell",
+      "author": { "@id": "https://jonasmontero.com/#person" },
+      "description": "Idempotent, zero-dependency Ubuntu 24.04 LTS server hardening and container orchestration suite."
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Technical SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:site_name" content="Jonas Montero" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={image} />
+
+    <!-- AEO & GEO discovery -->
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Summary" />
+
+    <!-- Google Fonts: Geist & Geist Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

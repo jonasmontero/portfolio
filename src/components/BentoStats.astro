@@ -1,0 +1,74 @@
+---
+---
+
+<section class="bento-grid" aria-label="Key Competencies and Architecture Metrics">
+  <article class="bento-card">
+    <span class="bento-label">Core Engine</span>
+    <h2 class="bento-value">Rust & Wasm</h2>
+    <p class="bento-subtext">Sub-5ms Axum dev servers & APCA perceptual color math</p>
+  </article>
+
+  <article class="bento-card">
+    <span class="bento-label">AI Architecture</span>
+    <h2 class="bento-value">Native MCP</h2>
+    <p class="bento-subtext">Model Context Protocol JSON-RPC 2.0 servers</p>
+  </article>
+
+  <article class="bento-card">
+    <span class="bento-label">Cloud Hardening</span>
+    <h2 class="bento-value">Linux POSIX</h2>
+    <p class="bento-subtext">Zero-dependency automated security orchestration</p>
+  </article>
+</section>
+
+<style>
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+
+  @media (max-width: 768px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .bento-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .bento-card:hover {
+    border-color: var(--border-focus);
+    transform: translateY(-2px);
+  }
+
+  .bento-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .bento-value {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .bento-subtext {
+    font-size: 12px;
+    color: var(--text-subtle);
+    line-height: 1.4;
+  }
+</style>

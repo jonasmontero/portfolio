@@ -1,0 +1,93 @@
+---
+---
+
+<section class="timeline-section" aria-labelledby="architecture-heading">
+  <h2 id="architecture-heading" class="section-title">Architecture Focus Areas</h2>
+  
+  <div class="timeline">
+    <article class="timeline-item">
+      <div class="timeline-tag">Systems & Wasm</div>
+      <div class="timeline-content">
+        <h3 class="timeline-heading">Low-Latency Runtimes & Perceptual Color Math</h3>
+        <p class="timeline-desc">
+          Engineered sub-5ms local dev servers in Rust (Axum) and compiled high-precision OKLCH color perceptual models to WebAssembly with zero network overhead.
+        </p>
+      </div>
+    </article>
+
+    <article class="timeline-item">
+      <div class="timeline-tag">AI Protocols</div>
+      <div class="timeline-content">
+        <h3 class="timeline-heading">Autonomous Agents & Model Context Protocol (MCP)</h3>
+        <p class="timeline-desc">
+          Architected JSON-RPC 2.0 MCP servers enabling AI agents to autonomously audit design tokens, mutate component properties, and scaffold architectures.
+        </p>
+      </div>
+    </article>
+
+    <article class="timeline-item">
+      <div class="timeline-tag">DevOps & Cloud</div>
+      <div class="timeline-content">
+        <h3 class="timeline-heading">Idempotent Linux Hardening & Cloud Security</h3>
+        <p class="timeline-desc">
+          Built automated bash provisioning suites for Ubuntu 24.04 LTS servers with Caddy reverse proxy SSL, Fail2ban, UFW, and isolated Docker container stacks.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .timeline-section {
+    margin-bottom: 50px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #161616;
+  }
+
+  @media (max-width: 600px) {
+    .timeline-item {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+
+  .timeline-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-subtle);
+    font-weight: 500;
+  }
+
+  .timeline-heading {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+</style>
