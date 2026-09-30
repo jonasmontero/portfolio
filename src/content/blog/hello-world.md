@@ -1,11 +1,11 @@
 ---
-title: "Hello World: Building a High-Performance Systems Portfolio"
-description: "Welcome to my technical blog. Exploring low-latency runtimes, perceptual color models, and AI agent architectures."
+title: "Hello World: Building Developer Tooling and Systems Runtimes"
+description: "Welcome to my technical blog. Exploring systems runtimes, perceptual color models, and developer tooling."
 pubDate: 2026-09-29
 tags: ["Architecture", "Rust", "WebAssembly", "Astro"]
 ---
 
-Welcome to my technical journal. This blog serves as a dedicated engineering space to document architectural decisions, low-level optimizations, and real-world lessons from building developer tooling and systems infrastructure.
+Welcome to my technical journal. This blog serves as a dedicated engineering space to document architectural decisions, low-level optimizations, and real-world lessons from building developer tooling and backend infrastructure.
 
 ---
 
@@ -13,21 +13,21 @@ Welcome to my technical journal. This blog serves as a dedicated engineering spa
 
 In upcoming posts, I will be deep-diving into the mechanics behind my open-source projects:
 
-1. **Rust & Low-Level Computing:**
-   - How to build sub-millisecond local development servers using Tokio and Axum.
-   - Compiling complex perceptual color models (OKLCH, APCA, spectral CVD matrices) to WebAssembly with zero network overhead.
+1. **Rust & Systems Computing:**
+   - Building local development servers using Tokio and Axum with < 5ms startup.
+   - Compiling perceptual color models (OKLCH, APCA, spectral CVD matrices) to WebAssembly.
 
-2. **Autonomous AI & Protocols:**
+2. **AI Protocols & Developer Tooling:**
    - Architecting native **Model Context Protocol (MCP)** JSON-RPC 2.0 servers.
-   - Enabling autonomous agents to reason over codebase ASTs and design tokens.
+   - Enabling IDE AI assistants to reason over codebase ASTs and design tokens.
 
 3. **Infrastructure & Hardening:**
    - Idempotent Linux cloud baselines for Ubuntu 24.04 LTS.
-   - Zero-dependency container orchestration and reverse-proxy SSL pipelines.
+   - Container orchestration with Docker, UFW firewall rules, Fail2ban, and Caddy TLS.
 
 ---
 
-## Code Example: Sub-Millisecond Color Math in Rust
+## Code Example: Color Math in Rust
 
 Here is a quick glimpse of how **Colorust** processes bidirectional OKLCH space conversions:
 
@@ -58,4 +58,4 @@ Astro natively supports full image optimization with zero layout shifts, automat
 ![System Architecture Diagram](/favicon.svg)
 ```
 
-Stay tuned for in-depth technical breakdowns and benchmarks!
+Stay tuned for in-depth technical breakdowns and benchmarks.

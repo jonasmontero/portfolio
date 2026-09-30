@@ -12,52 +12,50 @@ const projects: Project[] = [
   {
     name: "rustbook",
     category: "rust",
-    flag: "Flagship",
-    description: "The blazing-fast, AI-native Storybook alternative built with Rust, Axum, and WebAssembly with native MCP protocol.",
-    stack: "Rust • Wasm • Axum • MCP",
+    description: "Component isolation and documentation engine in Rust and WebAssembly. Serves static bundles via Axum (< 5ms startup), generates Autodocs specifications, and exposes an embedded JSON-RPC 2.0 Model Context Protocol (MCP) server for IDE agents.",
+    stack: "Rust · WebAssembly · Axum · MCP",
     url: "https://github.com/jonasmontero/rustbook-ds"
   },
   {
     name: "colorust",
     category: "rust",
-    flag: "Color Science",
-    description: "Microsecond perceptual color science engine, OKLCH space conversions, and APCA / WCAG 2.1 contrast algorithms.",
-    stack: "Rust • OKLCH • APCA",
+    description: "Color-science engine implementing OKLCH, Oklab, APCA (Lc), WCAG 2.1, and spectral color-vision deficiency (CVD) simulation matrices, compiled to WebAssembly for client-side execution.",
+    stack: "Rust · OKLCH · APCA · Wasm",
     url: "https://github.com/jonasmontero/colorust"
   },
   {
     name: "vps-bootstrap",
     category: "go-cpp",
-    description: "Idempotent, zero-dependency Ubuntu 24.04 LTS server hardening, UFW, Fail2ban, and container orchestration suite.",
-    stack: "POSIX Shell • Docker • Caddy",
+    description: "Automated server provisioning suite for Ubuntu 24.04 LTS. Configures SSH keys, UFW firewall rules, Fail2ban jails, Docker container networks, and Caddy reverse proxy with automated TLS certificate renewal.",
+    stack: "POSIX Shell · Docker · Caddy · Linux",
     url: "https://github.com/jonasmontero/vps-bootstrap"
   },
   {
     name: "qr-code-generator",
     category: "go-cpp",
-    description: "Low-latency C++ QR Code generation engine with bit-level Reed-Solomon ECC and zero-allocation vector SVG paths.",
-    stack: "C++17 • Algorithms • Vector SVG",
+    description: "QR Code generator in C++17 implementing ISO/IEC 18004 standards, bit-level Reed-Solomon error correction (levels L, M, Q, H), and vector SVG generation without dynamic heap allocations.",
+    stack: "C++17 · Reed-Solomon · Vector SVG",
     url: "https://github.com/jonasmontero/qr-code-generator"
   },
   {
     name: "lead-phone-validator",
     category: "go-cpp",
-    description: "High-throughput Go microservice for concurrent E.164 phone normalization, carrier lookup, and lead validation.",
-    stack: "Go • Concurrency • Microservice",
+    description: "Go microservice for concurrent phone number normalization (E.164 standard), carrier metadata extraction, and syntax validation over HTTP REST endpoints.",
+    stack: "Go · Concurrency · E.164 · REST API",
     url: "https://github.com/jonasmontero/lead-phone-validator"
   },
   {
     name: "PRD-MCP-Server",
     category: "ts",
-    description: "Model Context Protocol server connecting codebase architectural context directly to autonomous AI agent workflows.",
-    stack: "TypeScript • MCP • AI Tools",
+    description: "Model Context Protocol (MCP) server that parses repository structures, schemas, and ASTs to generate Product Requirement Documents (PRDs) directly within IDE AI assistants.",
+    stack: "TypeScript · MCP · AST Parsing · Node.js",
     url: "https://github.com/jonasmontero/PRD-MCP-Server"
   },
   {
     name: "ivoyager",
     category: "ts",
-    description: "Offline-first multi-currency financial suite and geospatial radar using IndexedDB cache and PWA architecture.",
-    stack: "TypeScript • PWA • Leaflet",
+    description: "Progressive Web App for multi-currency conversion, localized tax calculations, and geospatial radar mapping, with IndexedDB persistence for offline operation.",
+    stack: "TypeScript · IndexedDB · Leaflet · PWA",
     url: "https://github.com/jonasmontero/ivoyager"
   }
 ];
