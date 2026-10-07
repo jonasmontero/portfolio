@@ -1,0 +1,5479 @@
+---
+---
+
+<div class="studio-wrapper" id="aura-studio-app">
+  <!-- Toast Notification -->
+  <div id="studio-toast" class="studio-toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M20 6L9 17l-5-5"></path>
+    </svg>
+    <span id="studio-toast-msg">Link copied to clipboard!</span>
+  </div>
+
+  <!-- Top Global Header Bar: Compliance Score, Presets Toggle & Share -->
+  <div class="studio-top-toolbar glass-panel">
+    <div class="toolbar-left">
+      <div class="health-status-badge" id="global-health-badge">
+        <span id="global-health-text">100% WCAG AA & APCA Optimized Palette</span>
+      </div>
+      <div class="gamut-summary-pill" id="gamut-summary-badge">
+        <span>Display P3 & sRGB Validated</span>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <button class="btn-action-pill" id="toggle-presets-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Trend Palettes</span>
+      </button>
+      <button class="btn-action-pill btn-share-pill" id="share-palette-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span>Share Palette</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Expandable Curated Trend Presets Drawer -->
+  <div class="glass-panel presets-drawer" id="presets-drawer">
+    <div class="presets-header">
+      <div>
+        <h3 class="presets-title">Curated Trend Palettes (Perceptual OKLCH)</h3>
+        <p class="presets-sub">Select a balanced harmony to load instantly into the studio and contrast tests</p>
+      </div>
+      <button class="close-presets-btn" id="close-presets-btn">✕</button>
+    </div>
+    <div class="presets-grid" id="presets-grid"></div>
+  </div>
+
+  <!-- Top Split Section: Base Color (Color Wheel) & The Palette (Swatch Cards) -->
+  <div class="studio-main-grid">
+    <!-- Left Card: BASE COLOR / Chromatic Wheel -->
+    <div class="glass-panel wheel-card-box">
+      <div class="card-top-title">
+        <span class="card-tag-title">BASE COLOR</span>
+        <div class="harmony-rule-pill" id="current-harmony-label">Analogous</div>
+      </div>
+
+      <!-- Color Wheel Canvas, Center Hub & Interactive Pins -->
+      <div class="wheel-outer-container">
+        <div class="wheel-interactive-stage" id="wheel-interactive-stage">
+          <canvas id="wheel-canvas" width="600" height="600" class="chromatic-canvas"></canvas>
+          <svg id="wheel-svg-lines" class="chromatic-svg-overlay"></svg>
+          <div id="wheel-pins-layer" class="chromatic-pins-layer"></div>
+          <div class="wheel-center-hub"></div>
+        </div>
+      </div>
+
+      <!-- Active Base Hex Readout & Quick Actions -->
+      <div class="base-control-bar">
+        <div class="base-swatch-box">
+          <div class="base-color-square" id="base-color-square">
+            <input type="color" id="base-native-picker" value="#3B82F6" class="hidden-native-picker" />
+          </div>
+          <div class="base-hex-display">
+            <span class="base-hex-hash">#</span>
+            <input type="text" id="base-hex-input" value="3B82F6" class="base-hex-field" spellcheck="false" maxlength="6" />
+          </div>
+        </div>
+
+        <div class="base-buttons-row">
+          <button class="btn-action-icon-pill" id="eyedropper-btn" title="Pick color from screen (Eyedropper)" aria-label="Pick color from screen (Eyedropper)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 11l-8-8-8.5 8.5a2.12 2.12 0 0 0 0 3l2 2a2.12 2.12 0 0 0 3 0L16 8l3 3z"></path>
+              <path d="M18 13l4 4-2 2-4-4"></path>
+              <circle cx="2" cy="22" r="1"></circle>
+            </svg>
+          </button>
+          <button class="btn-action-icon-pill" id="randomize-palette-btn" title="Generate random harmonic palette (Randomize)" aria-label="Generate random harmonic palette (Randomize)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Harmony Mode Carousel Buttons -->
+      <div class="harmony-modes-wrapper">
+        <label class="sub-label">Harmonic Rule (OKLCH)</label>
+        <div class="harmony-tags-carousel" id="harmony-buttons">
+          <button class="harmony-tag-btn active" data-mode="analogous" title="Analogous: Adjacent hues on the OKLCH color wheel (±30°)" aria-label="Analogous: Adjacent hues on the OKLCH color wheel (±30°)">
+            <span class="harmony-icon">◐</span>
+          </button>
+          <button class="harmony-tag-btn" data-mode="monochromatic" title="Monochromatic: Variations in lightness and chroma along a single hue" aria-label="Monochromatic: Variations in lightness and chroma along a single hue">
+            <span class="harmony-icon">◼</span>
+          </button>
+          <button class="harmony-tag-btn" data-mode="triadic" title="Triadic: 3 hues spaced evenly at 120° intervals" aria-label="Triadic: 3 hues spaced evenly at 120° intervals">
+            <span class="harmony-icon">▲</span>
+          </button>
+          <button class="harmony-tag-btn" data-mode="complementary" title="Complementary: Direct opposing hues spaced 180° apart" aria-label="Complementary: Direct opposing hues spaced 180° apart">
+            <span class="harmony-icon">◓</span>
+          </button>
+          <button class="harmony-tag-btn" data-mode="split-complementary" title="Split Complementary: Base hue with 2 adjacent complement hues (±150°)" aria-label="Split Complementary: Base hue with 2 adjacent complement hues (±150°)">
+            <span class="harmony-icon">⑃</span>
+          </button>
+          <button class="harmony-tag-btn" data-mode="tetradic" title="Tetradic: 4 hues arranged as 2 complementary pairs (90°/180°)" aria-label="Tetradic: 4 hues arranged as 2 complementary pairs (90°/180°)">
+            <span class="harmony-icon">✣</span>
+          </button>
+          <button class="harmony-tag-btn" data-mode="square" title="Square: 4 equidistant hues spaced 90° apart" aria-label="Square: 4 equidistant hues spaced 90° apart">
+            <span class="harmony-icon">◆</span>
+          </button>
+          <button class="harmony-tag-btn" data-mode="custom" title="Custom: Unconstrained manual pin positioning" aria-label="Custom: Unconstrained manual pin positioning">
+            <span class="harmony-icon">✦</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Actions: Extract from Image & Export Design Tokens -->
+      <div class="wheel-action-pills-box">
+        <label class="image-dropzone-pill" for="image-file-input" title="Upload an image to extract palette colors via K-Means clustering">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Upload Image to Extract Palette (K-Means)</span>
+          <input type="file" id="image-file-input" accept="image/*" class="file-hidden-input" />
+        </label>
+        <canvas id="extract-canvas" style="display:none;"></canvas>
+
+        <a href="#token-exporter-section" class="export-tokens-pill" title="Jump to Design Tokens exporter and download JSON/CSS/Tailwind">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export Design Tokens</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Card: THE PALETTE / Swatches List -->
+    <div class="glass-panel palette-card-box">
+      <div class="card-top-title">
+        <span class="card-tag-title">THE PALETTE</span>
+        <div class="palette-top-tools">
+          <span class="drag-hint-pill">Drag to reorder</span>
+        </div>
+      </div>
+
+      <!-- Vision Mode / CVD Simulator Bar -->
+      <div class="cvd-selector-container">
+        <div class="cvd-header-meta">
+          <span class="sub-label">Color Vision Deficiency Simulation (CVD)</span>
+          <span class="cvd-active-status" id="cvd-active-label">Standard Vision</span>
+        </div>
+        <div class="cvd-modes-buttons" id="cvd-mode-buttons">
+          <button class="cvd-mode-btn active" data-cvd="normal">Standard</button>
+          <button class="cvd-mode-btn" data-cvd="protanopia">Protanopia <span class="cvd-sub-badge">No L</span></button>
+          <button class="cvd-mode-btn" data-cvd="deuteranopia">Deuteranopia <span class="cvd-sub-badge">No M</span></button>
+          <button class="cvd-mode-btn" data-cvd="tritanopia">Tritanopia <span class="cvd-sub-badge">No S</span></button>
+          <button class="cvd-mode-btn" data-cvd="achromatopsia">Achromatopsia <span class="cvd-sub-badge">Mono</span></button>
+        </div>
+      </div>
+
+      <!-- Vertical List of Swatches Cards with Drag and Drop -->
+      <div class="palette-swatches-list" id="palette-swatches-list"></div>
+
+      <!-- Dashed Container to Add Swatch -->
+      <button class="add-swatch-dashed-card" id="add-swatch-btn" type="button" title="Add new color to palette">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Add Color</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CVD Multimodal Spectral Matrix Comparison Panel -->
+  <div class="glass-panel cvd-matrix-panel" id="cvd-matrix-section">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Color Vision Deficiency Multimodal Matrix (Machado 2009 / Brettel 1997)</h2>
+        <p class="card-subtitle">Simultaneous visual and spectral audit of the active palette across 4 deficiency spaces</p>
+      </div>
+      <span class="badge badge-neutral" id="cvd-matrix-badge">100% Spectral Simulation</span>
+    </div>
+    <div class="cvd-matrix-grid" id="cvd-matrix-grid"></div>
+  </div>
+
+  <!-- Interactive Live UI Component Mockup Showcase (Light/Dark Mode Sync) -->
+  <div class="glass-panel ui-showcase-panel" id="live-ui-section">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Live UI & Design System Preview</h2>
+        <p class="card-subtitle">Dynamic preview on real interface components with Dark/Light theme support and spectral CVD simulation</p>
+      </div>
+      <div class="ui-mockup-controls">
+        <div class="theme-toggle-group">
+          <button class="theme-toggle-btn active" id="mockup-theme-dark" data-theme="dark">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            Dark Mode
+          </button>
+          <button class="theme-toggle-btn" id="mockup-theme-light" data-theme="light">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            Light Mode
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI Mockup Canvas Area -->
+    <div class="mockup-canvas-wrapper" id="mockup-canvas-container">
+      <!-- App Header Bar -->
+      <div class="mockup-app-bar" id="mockup-app-bar">
+        <div class="mockup-brand-logo">
+          <div class="mockup-logo-mark" id="mockup-logo-dot"></div>
+          <span class="mockup-brand-title">Colorust Analytics</span>
+        </div>
+        <div class="mockup-nav-links" id="mockup-nav-group">
+          <button class="mockup-nav-item active" data-mockup-tab="overview" id="mockup-tab-overview">Overview</button>
+          <button class="mockup-nav-item" data-mockup-tab="sales" id="mockup-tab-sales">Sales</button>
+          <button class="mockup-nav-item" data-mockup-tab="customers" id="mockup-tab-customers">Customers</button>
+        </div>
+        <div class="mockup-user-avatar" id="mockup-avatar">AD</div>
+      </div>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <div class="mockup-view is-view-active" id="mockup-view-overview">
+        <!-- KPI Metrics Cards Row -->
+        <div class="mockup-kpi-grid">
+          <div class="mockup-kpi-card" id="mockup-kpi-1">
+            <span class="kpi-label">Net Revenue (MRR)</span>
+            <div class="kpi-value-row">
+              <span class="kpi-num">$148,920</span>
+              <span class="kpi-growth-badge" id="mockup-growth-badge">+24.5%</span>
+            </div>
+            <div class="kpi-bar-track">
+              <div class="kpi-bar-fill" id="mockup-bar-fill-1" style="width: 78%;"></div>
+            </div>
+          </div>
+
+          <div class="mockup-kpi-card" id="mockup-kpi-2">
+            <span class="kpi-label">Average Contrast</span>
+            <div class="kpi-value-row">
+              <span class="kpi-num" id="mockup-wcag-ratio-display">9.4 : 1</span>
+              <span class="kpi-status-badge" id="mockup-status-badge">AAA Pass</span>
+            </div>
+            <div class="kpi-bar-track">
+              <div class="kpi-bar-fill" id="mockup-bar-fill-2" style="width: 94%;"></div>
+            </div>
+          </div>
+
+          <div class="mockup-kpi-card" id="mockup-kpi-3">
+            <span class="kpi-label">Conversion Rate</span>
+            <div class="kpi-value-row">
+              <span class="kpi-num">18.6%</span>
+              <span class="kpi-growth-badge" id="mockup-accent-badge">+5.2%</span>
+            </div>
+            <div class="kpi-bar-track">
+              <div class="kpi-bar-fill" id="mockup-bar-fill-3" style="width: 62%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Content Split: Feature Card + Form Controls -->
+        <div class="mockup-content-grid">
+          <!-- Card 1: Interactive Product Feature Card -->
+          <div class="mockup-feature-box" id="mockup-feature-box">
+            <div class="feature-tag-row">
+              <span class="mockup-pill-badge" id="mockup-pill-tag">PRO FEATURE</span>
+              <span class="feature-stars">Rated 4.9 / 5.0</span>
+            </div>
+            <h4 class="feature-card-heading">Colorust Perceptual Studio</h4>
+            <p class="feature-card-summary">
+              Standardized design tokens in OKLCH with guaranteed WCAG 2.1 AA and WCAG 3.0 APCA Lc compliance.
+            </p>
+            <div class="feature-action-row">
+              <button class="mockup-btn-brand" id="mockup-main-btn">
+                Primary Action
+              </button>
+              <button class="mockup-btn-outline" id="mockup-sec-btn">
+                Secondary
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: Interactive Form & Input Controls -->
+          <div class="mockup-form-box" id="mockup-form-box">
+            <div class="form-row-group">
+              <label class="form-field-label">Semantic Token</label>
+              <div class="form-input-wrapper">
+                <input type="text" value="--color-brand-primary" class="mockup-text-input" id="mockup-text-input" readonly />
+                <button class="mockup-input-btn" id="mockup-input-btn">Copy</button>
+              </div>
+            </div>
+
+            <div class="form-switches-row">
+              <div class="mockup-badge-pill" id="mockup-pill-active">Active</div>
+              <div class="mockup-badge-pill" id="mockup-pill-neutral">Pending</div>
+              <div class="mockup-badge-pill" id="mockup-pill-accent">Verified</div>
+            </div>
+
+            <div class="form-progress-box">
+              <div class="progress-label-row">
+                <span>sRGB Gamut Coverage</span>
+                <span id="mockup-gamut-val">99.8%</span>
+              </div>
+              <div class="mockup-gradient-bar" id="mockup-gradient-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: SALES (Charts & Revenue Breakdown) -->
+      <div class="mockup-view" id="mockup-view-sales" style="display: none;">
+        <!-- Sales KPIs -->
+        <div class="mockup-kpi-grid">
+          <div class="mockup-kpi-card">
+            <span class="kpi-label">Annual Recurring (ARR)</span>
+            <div class="kpi-value-row">
+              <span class="kpi-num">$1,842,500</span>
+              <span class="kpi-growth-badge" id="sales-growth-badge">+32.4%</span>
+            </div>
+            <div class="kpi-bar-track">
+              <div class="kpi-bar-fill" id="sales-bar-fill-1" style="width: 84%;"></div>
+            </div>
+          </div>
+
+          <div class="mockup-kpi-card">
+            <span class="kpi-label">Avg Contract Value</span>
+            <div class="kpi-value-row">
+              <span class="kpi-num">$24,800</span>
+              <span class="kpi-growth-badge" id="sales-acv-badge">+14.2%</span>
+            </div>
+            <div class="kpi-bar-track">
+              <div class="kpi-bar-fill" id="sales-bar-fill-2" style="width: 72%;"></div>
+            </div>
+          </div>
+
+          <div class="mockup-kpi-card">
+            <span class="kpi-label">Net Expansion Rate</span>
+            <div class="kpi-value-row">
+              <span class="kpi-num">118.5%</span>
+              <span class="kpi-status-badge" id="sales-expansion-badge">Target Met</span>
+            </div>
+            <div class="kpi-bar-track">
+              <div class="kpi-bar-fill" id="sales-bar-fill-3" style="width: 92%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sales Analytics Content: Dynamic SVG Area Chart + Segment Distribution -->
+        <div class="mockup-content-grid">
+          <!-- Chart Box -->
+          <div class="mockup-feature-box sales-chart-card">
+            <div class="sales-chart-header">
+              <div>
+                <div class="feature-card-heading">Revenue Trajectory</div>
+                <span class="sales-chart-sub">Perceptual gradient fill & adaptive spline</span>
+              </div>
+              <div class="sales-chart-legend">
+                <span class="sales-legend-dot" id="sales-legend-dot"></span>
+                <span class="sales-legend-text">FY26 Forecast</span>
+              </div>
+            </div>
+
+            <div class="sales-svg-stage">
+              <svg class="sales-area-svg" viewBox="0 0 540 150" preserveAspectRatio="none" aria-label="Sales growth chart">
+                <defs>
+                  <linearGradient id="salesChartGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.35" id="sales-grad-stop-0" />
+                    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.0" id="sales-grad-stop-1" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="30" x2="540" y2="30" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" class="chart-grid-line" />
+                <line x1="0" y1="75" x2="540" y2="75" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" class="chart-grid-line" />
+                <line x1="0" y1="120" x2="540" y2="120" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" class="chart-grid-line" />
+
+                <!-- Filled Area -->
+                <path d="M 0 135 Q 60 120 120 110 T 240 85 T 360 55 T 480 25 L 540 18 L 540 150 L 0 150 Z" fill="url(#salesChartGrad)" id="sales-chart-area-path" />
+
+                <!-- Line Stroke -->
+                <path d="M 0 135 Q 60 120 120 110 T 240 85 T 360 55 T 480 25 L 540 18" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" id="sales-chart-stroke-path" />
+
+                <!-- Glowing Active Point -->
+                <circle cx="480" cy="25" r="4.5" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2.5" id="sales-chart-circle" />
+              </svg>
+              <div class="sales-chart-axis-labels">
+                <span>Q1</span>
+                <span>Q2</span>
+                <span>Q3</span>
+                <span>Q4</span>
+                <span class="sales-highlight-val" id="sales-highlight-tag">Q4 · $184k/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier Breakdown Box -->
+          <div class="mockup-form-box sales-tiers-card">
+            <div class="sales-tiers-header">
+              <span class="form-field-label">Tier Revenue Breakdown</span>
+              <span class="sales-pill-badge" id="sales-pill-tag">4 TIERS</span>
+            </div>
+
+            <div class="sales-tier-list">
+              <div class="tier-row">
+                <div class="tier-meta">
+                  <span class="tier-title">Enterprise Tier (48%)</span>
+                  <span class="tier-amount">$71,480</span>
+                </div>
+                <div class="kpi-bar-track">
+                  <div class="kpi-bar-fill" id="tier-bar-0" style="width: 48%;"></div>
+                </div>
+              </div>
+
+              <div class="tier-row">
+                <div class="tier-meta">
+                  <span class="tier-title">Scale Growth (28%)</span>
+                  <span class="tier-amount">$41,690</span>
+                </div>
+                <div class="kpi-bar-track">
+                  <div class="kpi-bar-fill" id="tier-bar-1" style="width: 28%;"></div>
+                </div>
+              </div>
+
+              <div class="tier-row">
+                <div class="tier-meta">
+                  <span class="tier-title">Startup Teams (16%)</span>
+                  <span class="tier-amount">$23,820</span>
+                </div>
+                <div class="kpi-bar-track">
+                  <div class="kpi-bar-fill" id="tier-bar-2" style="width: 16%;"></div>
+                </div>
+              </div>
+
+              <div class="tier-row">
+                <div class="tier-meta">
+                  <span class="tier-title">Self-Serve (8%)</span>
+                  <span class="tier-amount">$11,930</span>
+                </div>
+                <div class="kpi-bar-track">
+                  <div class="kpi-bar-fill" id="tier-bar-3" style="width: 8%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: CUSTOMERS (Interactive Data Table) -->
+      <div class="mockup-view" id="mockup-view-customers" style="display: none;">
+        <div class="mockup-table-card">
+          <div class="table-top-bar">
+            <div class="table-search-wrapper">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" placeholder="Search accounts..." class="table-search-input" readonly />
+            </div>
+            <div class="table-filters">
+              <span class="table-filter-pill active" id="cust-filter-all">All (1,248)</span>
+              <span class="table-filter-pill" id="cust-filter-ent">Enterprise</span>
+              <span class="table-filter-pill" id="cust-filter-exp">Expansion</span>
+            </div>
+          </div>
+
+          <div class="table-scroll-stage">
+            <table class="mockup-data-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Plan Tier</th>
+                  <th>MRR</th>
+                  <th>APCA Contrast</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="cust-profile-cell">
+                      <div class="cust-av" id="cust-av-1">VL</div>
+                      <div class="cust-details">
+                        <span class="cust-company">Vercel Labs</span>
+                        <span class="cust-domain">vercel.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="cust-tier-badge" id="cust-badge-1">Enterprise</span></td>
+                  <td><span class="cust-val-mrr">$14,200</span></td>
+                  <td><span class="cust-apca-badge" id="cust-score-1">Lc 82.4 · AAA</span></td>
+                  <td><button class="cust-btn-action" id="cust-btn-1">Audit</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cust-profile-cell">
+                      <div class="cust-av" id="cust-av-2">CF</div>
+                      <div class="cust-details">
+                        <span class="cust-company">Cloudflare Edge</span>
+                        <span class="cust-domain">cloudflare.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="cust-tier-badge" id="cust-badge-2">Enterprise</span></td>
+                  <td><span class="cust-val-mrr">$12,800</span></td>
+                  <td><span class="cust-apca-badge" id="cust-score-2">Lc 76.5 · AA</span></td>
+                  <td><button class="cust-btn-action" id="cust-btn-2">Audit</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cust-profile-cell">
+                      <div class="cust-av" id="cust-av-3">DD</div>
+                      <div class="cust-details">
+                        <span class="cust-company">Datadog Metrics</span>
+                        <span class="cust-domain">datadoghq.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="cust-tier-badge" id="cust-badge-3">Scale</span></td>
+                  <td><span class="cust-val-mrr">$8,400</span></td>
+                  <td><span class="cust-apca-badge" id="cust-score-3">Lc 68.2 · AA</span></td>
+                  <td><button class="cust-btn-action" id="cust-btn-3">Audit</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cust-profile-cell">
+                      <div class="cust-av" id="cust-av-4">SB</div>
+                      <div class="cust-details">
+                        <span class="cust-company">Supabase Cloud</span>
+                        <span class="cust-domain">supabase.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="cust-tier-badge" id="cust-badge-4">Growth</span></td>
+                  <td><span class="cust-val-mrr">$4,200</span></td>
+                  <td><span class="cust-apca-badge" id="cust-score-4">Lc 74.0 · AA</span></td>
+                  <td><button class="cust-btn-action" id="cust-btn-4">Audit</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="cust-profile-cell">
+                      <div class="cust-av" id="cust-av-5">ST</div>
+                      <div class="cust-details">
+                        <span class="cust-company">Stripe Connect</span>
+                        <span class="cust-domain">stripe.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="cust-tier-badge" id="cust-badge-5">Enterprise</span></td>
+                  <td><span class="cust-val-mrr">$18,900</span></td>
+                  <td><span class="cust-apca-badge" id="cust-score-5">Lc 85.3 · AAA</span></td>
+                  <td><button class="cust-btn-action" id="cust-btn-5">Audit</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessibility & Contrast Auditor Full-Width Panel (Unified with Color Pair Inputs, Dual Audit Metrics & CVD Simulation) -->
+  <div class="glass-panel auditor-panel" id="auditor-section">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Accessibility & Contrast Auditor</h2>
+        <p class="card-subtitle">
+          Comprehensive side-by-side compliance verification comparing legacy WCAG 2.1 relative luminance against WCAG 3.0 Advanced Perceptual Contrast Algorithm (APCA).
+        </p>
+      </div>
+      <span class="badge badge-neutral" id="global-wcag-badge">APCA Silver + WCAG 2.1</span>
+    </div>
+
+    <!-- Top Grid: Color Pair Inputs (Left) & Dual Audit Metrics (Right) -->
+    <div class="auditor-grid">
+      <!-- Pair Input & Live Typography Sample -->
+      <div class="glass-subpanel audit-subpanel">
+        <h3 class="panel-inner-title">Color Pair Inputs</h3>
+
+        <div class="color-inputs-duo">
+          <div class="color-field">
+            <label class="field-label" for="fg-input">Text Foreground</label>
+            <div class="input-with-swatch">
+              <input type="color" id="fg-picker" value="#3B82F6" class="color-dot-picker" aria-label="Foreground Color Picker" />
+              <input type="text" id="fg-input" value="#3B82F6" class="text-input" spellcheck="false" />
+            </div>
+          </div>
+
+          <div class="color-field">
+            <label class="field-label" for="bg-input">Background</label>
+            <div class="input-with-swatch">
+              <input type="color" id="bg-picker" value="#0A0D14" class="color-dot-picker" aria-label="Background Color Picker" />
+              <input type="text" id="bg-input" value="#0A0D14" class="text-input" spellcheck="false" />
+            </div>
+          </div>
+        </div>
+
+        <div class="audit-preview-box" id="audit-preview-box">
+          <h4 class="preview-headline" id="preview-headline">Headline Typography Sample (24px)</h4>
+          <p class="preview-body" id="preview-body">
+            Body text readability is evaluated using spatial frequency models and cone photoreceptor saturation curves.
+          </p>
+        </div>
+
+        <!-- Surface Contrast Helpers -->
+        <div class="auditor-quick-gates">
+          <div class="quick-gate-chip" id="gate-on-white">
+            <div class="gate-chip-meta">
+              <span class="gate-chip-label">On White (#FFFFFF)</span>
+              <span class="gate-chip-val" id="metric-wcag-white">4.5:1</span>
+            </div>
+            <div class="gate-badges" id="badges-white"></div>
+          </div>
+
+          <div class="quick-gate-chip" id="gate-on-black">
+            <div class="gate-chip-meta">
+              <span class="gate-chip-label">On Dark (#0A0D14)</span>
+              <span class="gate-chip-val" id="metric-wcag-black">8.4:1</span>
+            </div>
+            <div class="gate-badges" id="badges-black"></div>
+          </div>
+
+          <div class="quick-gate-chip ink-chip" id="recommended-ink-pill">
+            <span class="gate-chip-label">Optimal Text Ink</span>
+            <div class="ink-chip-content">
+              <span class="ink-pill-dot" id="ink-dot"></span>
+              <span id="ink-name-text">White Ink (#FFFFFF)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compliance Metrics Split -->
+      <div class="glass-subpanel audit-subpanel">
+        <h3 class="panel-inner-title">Dual Audit Metrics</h3>
+
+        <div class="metrics-split">
+          <!-- WCAG 2.1 -->
+          <div class="metric-column">
+            <div class="column-header">
+              <span class="column-name">WCAG 2.1</span>
+              <span class="column-badge" id="wcag-overall-badge">AA PASS</span>
+            </div>
+            <div class="huge-metric" id="wcag-ratio-val">5.28:1</div>
+            <div class="criteria-list">
+              <div class="criteria-row">
+                <span>Normal Text AA (4.5:1)</span>
+                <span class="badge badge-pass" id="badge-wcag-normal-aa">PASS</span>
+              </div>
+              <div class="criteria-row">
+                <span>Large Text AA (3.0:1)</span>
+                <span class="badge badge-pass" id="badge-wcag-large-aa">PASS</span>
+              </div>
+              <div class="criteria-row">
+                <span>Normal Text AAA (7.0:1)</span>
+                <span class="badge badge-fail" id="badge-wcag-normal-aaa">FAIL</span>
+              </div>
+              <div class="criteria-row">
+                <span>Large Text AAA (4.5:1)</span>
+                <span class="badge badge-pass" id="badge-wcag-large-aaa">PASS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- APCA WCAG 3.0 -->
+          <div class="metric-column">
+            <div class="column-header">
+              <span class="column-name">APCA (WCAG 3.0)</span>
+              <span class="column-badge" id="apca-overall-badge">BODY PASS</span>
+            </div>
+            <div class="huge-metric" id="apca-lc-val">+38.3 Lc</div>
+            <div class="criteria-list">
+              <div class="criteria-row">
+                <span>Body Content (|Lc| ≥ 75)</span>
+                <span class="badge badge-fail" id="badge-apca-body">FAIL</span>
+              </div>
+              <div class="criteria-row">
+                <span>Fluent Text (|Lc| ≥ 60)</span>
+                <span class="badge badge-fail" id="badge-apca-fluent">FAIL</span>
+              </div>
+              <div class="criteria-row">
+                <span>Large Text (|Lc| ≥ 45)</span>
+                <span class="badge badge-fail" id="badge-apca-large">FAIL</span>
+              </div>
+              <div class="criteria-row">
+                <span>Non-Text UI Elements (|Lc| ≥ 15)</span>
+                <span class="badge badge-pass" id="badge-apca-nontext">PASS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CVD Contrast Degradation Sub-Panel (Machado 2009 Model) -->
+    <div class="cvd-simulation-subpanel">
+      <div class="card-header sub-header">
+        <div>
+          <h3 class="card-title">Color Vision Deficiency (CVD) Simulation & Contrast Degradation</h3>
+          <p class="card-subtitle">Audit of contrast ratios when text and background are perceived under cone photoreceptor deficiencies</p>
+        </div>
+        <span class="badge badge-neutral">Machado (2009) Model</span>
+      </div>
+
+      <div class="cvd-audit-cards-grid" id="cvd-audit-cards-grid"></div>
+    </div>
+  </div>
+
+  <!-- Design Token Exporter Full-Width Panel -->
+  <div class="glass-panel token-exporter-panel" id="token-exporter-section">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Design Token Exporter</h2>
+        <p class="card-subtitle">Production-ready formats for CSS, Tailwind v3/v4, Figma DTCG, SwiftUI, and Android XML</p>
+      </div>
+      <button class="copy-btn" id="copy-tokens-btn" title="Copy formatted code to clipboard">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span>Copy Code</span>
+      </button>
+    </div>
+
+    <div class="token-tabs" id="token-format-tabs">
+      <button class="token-tab active" data-format="css">CSS Variables</button>
+      <button class="token-tab" data-format="tailwind-v4">Tailwind v4 (@theme)</button>
+      <button class="token-tab" data-format="tailwind-v3">Tailwind v3</button>
+      <button class="token-tab" data-format="figma-tokens">Figma DTCG (JSON)</button>
+      <button class="token-tab" data-format="style-dictionary">Style Dictionary</button>
+      <button class="token-tab" data-format="swift">SwiftUI Color</button>
+      <button class="token-tab" data-format="android-xml">Android XML</button>
+    </div>
+
+    <div class="code-viewer-container">
+      <pre class="code-block"><code id="tokens-code-output">Loading tokens...</code></pre>
+    </div>
+
+    <div class="download-footer">
+      <button class="download-btn" id="download-tokens-btn" title="Download token file to disk">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Download Token File</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    auditContrastHex,
+    auditCvdContrast,
+    exportTokens,
+    findGamutCusp,
+    generateDesignTokens,
+    generateHarmony,
+    hexToOklch,
+    isInGamut,
+    oklchToHex,
+    parseHex,
+    quantizeImage,
+    rgbToHex,
+    simulateCvd,
+  } from '../../lib/colorust/index';
+  import type { CvdType } from '../../lib/colorust/index';
+
+  interface PaletteItem {
+    id: string;
+    hex: string;
+    l: number;
+    c: number;
+    h: number;
+    isBase: boolean;
+    isLocked: boolean;
+  }
+
+  interface CuratedPreset {
+    name: string;
+    category: string;
+    harmony: string;
+    hexes: string[];
+    tag: string;
+  }
+
+  const CURATED_PRESETS: CuratedPreset[] = [
+    {
+      name: 'Tech Neon',
+      category: 'Tech / Modern',
+      harmony: 'custom',
+      hexes: ['#00F0FF', '#7000FF', '#FF007A', '#00FF66', '#181824'],
+      tag: 'Tech Neon',
+    },
+    {
+      name: 'Tailwind Modern SaaS',
+      category: 'SaaS / Enterprise',
+      harmony: 'analogous',
+      hexes: ['#0284C7', '#2563EB', '#4F46E5', '#0D9488', '#059669'],
+      tag: 'SaaS Blue',
+    },
+    {
+      name: 'Nord Frost Minimal',
+      category: 'Nordic / Minimal',
+      harmony: 'custom',
+      hexes: ['#88C0D0', '#81A1C1', '#5E81AC', '#8FBCBB', '#4C566A'],
+      tag: 'Clean Minimal',
+    },
+    {
+      name: 'Catppuccin Macchiato',
+      category: 'Pastel / Modern',
+      harmony: 'custom',
+      hexes: ['#8AADF4', '#F5BDE6', '#C6A0F6', '#ED8796', '#EED49F'],
+      tag: 'Aesthetic Soft',
+    },
+    {
+      name: 'Radix Dark Slate',
+      category: 'Design Systems',
+      harmony: 'custom',
+      hexes: ['#6E56CF', '#0091FF', '#30A46C', '#E5484D', '#F76808'],
+      tag: 'Design System',
+    },
+    {
+      name: 'Sunset Glow & Coral',
+      category: 'Warm / Vibrant',
+      harmony: 'analogous',
+      hexes: ['#FF5E57', '#FF793F', '#FFA801', '#FF3838', '#CD84F1'],
+      tag: 'Sunset Warm',
+    },
+    {
+      name: 'Emerald Bio Forest',
+      category: 'Eco / Finance',
+      harmony: 'analogous',
+      hexes: ['#10B981', '#059669', '#047857', '#34D399', '#064E3B'],
+      tag: 'Eco Finance',
+    },
+    {
+      name: 'Tokyo Night Synth',
+      category: 'Developer / Dark',
+      harmony: 'custom',
+      hexes: ['#BB9AF7', '#7AA2F7', '#7DCFFF', '#9ECE6A', '#F7768E'],
+      tag: 'Dark Synth',
+    },
+    {
+      name: 'Pastel Retail',
+      category: 'Retail / Catalog',
+      harmony: 'analogous',
+      hexes: ['#F43F5E', '#FB7185', '#F472B6', '#FB923C', '#FBBF24'],
+      tag: 'Retail Pastel',
+    },
+    {
+      name: 'Solar Luxury Gold',
+      category: 'Luxury / Gold',
+      harmony: 'analogous',
+      hexes: ['#F59E0B', '#D97706', '#B45309', '#FBBF24', '#78350F'],
+      tag: 'Luxury Gold',
+    },
+  ];
+
+  let palette: PaletteItem[] = [];
+  let currentHarmony = 'analogous';
+  let currentFormat = 'css';
+  let currentCvdMode: 'normal' | 'protanopia' | 'deuteranopia' | 'tritanopia' | 'achromatopsia' = 'normal';
+  let currentMockupTheme: 'dark' | 'light' = 'dark';
+  let baseIndex = 0;
+  let draggedCardIndex: number | null = null;
+
+  // DOM Elements
+  const wheelCanvas = document.getElementById('wheel-canvas') as HTMLCanvasElement;
+  const wheelSvgLines = document.getElementById('wheel-svg-lines') as unknown as SVGSVGElement;
+  const wheelPinsLayer = document.getElementById('wheel-pins-layer') as HTMLDivElement;
+  const wheelInteractiveStage = document.getElementById('wheel-interactive-stage') as HTMLDivElement;
+
+  const baseColorSquare = document.getElementById('base-color-square') as HTMLElement;
+  const baseNativePicker = document.getElementById('base-native-picker') as HTMLInputElement;
+  const baseHexInput = document.getElementById('base-hex-input') as HTMLInputElement;
+  const currentHarmonyLabel = document.getElementById('current-harmony-label') as HTMLElement;
+
+  const eyedropperBtn = document.getElementById('eyedropper-btn') as HTMLButtonElement;
+  const randomizeBtn = document.getElementById('randomize-palette-btn') as HTMLButtonElement;
+  const addSwatchBtn = document.getElementById('add-swatch-btn') as HTMLButtonElement;
+  const swatchesCountBadge = document.getElementById('swatches-count-badge') as HTMLElement;
+  const paletteSwatchesList = document.getElementById('palette-swatches-list') as HTMLDivElement;
+  const harmonyButtons = document.querySelectorAll('.harmony-tag-btn');
+
+  const cvdModeButtons = document.querySelectorAll('.cvd-mode-btn');
+  const cvdActiveLabel = document.getElementById('cvd-active-label') as HTMLElement;
+  const cvdMatrixGrid = document.getElementById('cvd-matrix-grid') as HTMLDivElement;
+
+  // Detailed Auditor DOM Elements
+  const fgInput = document.getElementById('fg-input') as HTMLInputElement;
+  const bgInput = document.getElementById('bg-input') as HTMLInputElement;
+  const fgPicker = document.getElementById('fg-picker') as HTMLInputElement;
+  const bgPicker = document.getElementById('bg-picker') as HTMLInputElement;
+
+  const previewBox = document.getElementById('audit-preview-box') as HTMLElement;
+  const previewHeadline = document.getElementById('preview-headline') as HTMLElement;
+  const previewBody = document.getElementById('preview-body') as HTMLElement;
+
+  const wcagRatioVal = document.getElementById('wcag-ratio-val') as HTMLElement;
+  const wcagOverallBadge = document.getElementById('wcag-overall-badge') as HTMLElement;
+  const badgeWcagNormalAa = document.getElementById('badge-wcag-normal-aa') as HTMLElement;
+  const badgeWcagLargeAa = document.getElementById('badge-wcag-large-aa') as HTMLElement;
+  const badgeWcagNormalAaa = document.getElementById('badge-wcag-normal-aaa') as HTMLElement;
+  const badgeWcagLargeAaa = document.getElementById('badge-wcag-large-aaa') as HTMLElement;
+
+  const apcaLcVal = document.getElementById('apca-lc-val') as HTMLElement;
+  const apcaOverallBadge = document.getElementById('apca-overall-badge') as HTMLElement;
+  const badgeApcaBody = document.getElementById('badge-apca-body') as HTMLElement;
+  const badgeApcaFluent = document.getElementById('badge-apca-fluent') as HTMLElement;
+  const badgeApcaLarge = document.getElementById('badge-apca-large') as HTMLElement;
+  const badgeApcaNonText = document.getElementById('badge-apca-nontext') as HTMLElement;
+
+  const cvdAuditCardsGrid = document.getElementById('cvd-audit-cards-grid') as HTMLElement;
+
+  const metricWcagWhite = document.getElementById('metric-wcag-white') as HTMLElement;
+  const badgesWhite = document.getElementById('badges-white') as HTMLElement;
+  const metricWcagBlack = document.getElementById('metric-wcag-black') as HTMLElement;
+  const badgesBlack = document.getElementById('badges-black') as HTMLElement;
+
+  const inkNameText = document.getElementById('ink-name-text') as HTMLElement;
+  const inkDot = document.getElementById('ink-dot') as HTMLElement;
+
+  const tokensCodeOutput = document.getElementById('tokens-code-output') as HTMLElement;
+  const copyTokensBtn = document.getElementById('copy-tokens-btn') as HTMLButtonElement;
+  const downloadTokensBtn = document.getElementById('download-tokens-btn') as HTMLButtonElement;
+  const tokenTabs = document.querySelectorAll('.token-tab');
+
+  const imageFileInput = document.getElementById('image-file-input') as HTMLInputElement;
+  const extractCanvas = document.getElementById('extract-canvas') as HTMLCanvasElement;
+
+  // Header & Presets DOM
+  const togglePresetsBtn = document.getElementById('toggle-presets-btn') as HTMLButtonElement;
+  const closePresetsBtn = document.getElementById('close-presets-btn') as HTMLButtonElement;
+  const presetsDrawer = document.getElementById('presets-drawer') as HTMLDivElement;
+  const presetsGrid = document.getElementById('presets-grid') as HTMLDivElement;
+  const sharePaletteBtn = document.getElementById('share-palette-btn') as HTMLButtonElement;
+  const studioToast = document.getElementById('studio-toast') as HTMLDivElement;
+  const studioToastMsg = document.getElementById('studio-toast-msg') as HTMLElement;
+  const globalHealthText = document.getElementById('global-health-text') as HTMLElement;
+  const gamutSummaryBadge = document.getElementById('gamut-summary-badge') as HTMLElement;
+
+  // Mockup UI DOM Elements
+  const mockupCanvasContainer = document.getElementById('mockup-canvas-container') as HTMLElement;
+  const mockupThemeDarkBtn = document.getElementById('mockup-theme-dark') as HTMLButtonElement;
+  const mockupThemeLightBtn = document.getElementById('mockup-theme-light') as HTMLButtonElement;
+  const mockupAppBar = document.getElementById('mockup-app-bar') as HTMLElement;
+  const mockupLogoDot = document.getElementById('mockup-logo-dot') as HTMLElement;
+  const mockupNavActive = document.getElementById('mockup-nav-active') as HTMLElement;
+  const mockupAvatar = document.getElementById('mockup-avatar') as HTMLElement;
+  const mockupKpi1 = document.getElementById('mockup-kpi-1') as HTMLElement;
+  const mockupKpi2 = document.getElementById('mockup-kpi-2') as HTMLElement;
+  const mockupKpi3 = document.getElementById('mockup-kpi-3') as HTMLElement;
+  const mockupGrowthBadge = document.getElementById('mockup-growth-badge') as HTMLElement;
+  const mockupStatusBadge = document.getElementById('mockup-status-badge') as HTMLElement;
+  const mockupAccentBadge = document.getElementById('mockup-accent-badge') as HTMLElement;
+  const mockupBarFill1 = document.getElementById('mockup-bar-fill-1') as HTMLElement;
+  const mockupBarFill2 = document.getElementById('mockup-bar-fill-2') as HTMLElement;
+  const mockupBarFill3 = document.getElementById('mockup-bar-fill-3') as HTMLElement;
+  const mockupFeatureBox = document.getElementById('mockup-feature-box') as HTMLElement;
+  const mockupPillTag = document.getElementById('mockup-pill-tag') as HTMLElement;
+  const mockupMainBtn = document.getElementById('mockup-main-btn') as HTMLElement;
+  const mockupSecBtn = document.getElementById('mockup-sec-btn') as HTMLElement;
+  const mockupFormBox = document.getElementById('mockup-form-box') as HTMLElement;
+  const mockupTextInput = document.getElementById('mockup-text-input') as HTMLInputElement;
+  const mockupInputBtn = document.getElementById('mockup-input-btn') as HTMLElement;
+  const mockupPillActive = document.getElementById('mockup-pill-active') as HTMLElement;
+  const mockupPillNeutral = document.getElementById('mockup-pill-neutral') as HTMLElement;
+  const mockupPillAccent = document.getElementById('mockup-pill-accent') as HTMLElement;
+  const mockupGradientBar = document.getElementById('mockup-gradient-bar') as HTMLElement;
+  const mockupWcagRatioDisplay = document.getElementById('mockup-wcag-ratio-display') as HTMLElement;
+
+  function showToast(message: string) {
+    if (!studioToast || !studioToastMsg) return;
+    studioToastMsg.textContent = message;
+    studioToast.classList.add('toast-visible');
+    setTimeout(() => {
+      studioToast.classList.remove('toast-visible');
+    }, 2500);
+  }
+
+  function getEffectiveHex(hex: string): string {
+    if (currentCvdMode === 'normal') return hex;
+    const rgb = parseHex(hex) || { r: 0, g: 0, b: 0 };
+    const sim = simulateCvd(rgb, currentCvdMode as CvdType, 1.0);
+    return rgbToHex(sim);
+  }
+
+  function renderPresets() {
+    if (!presetsGrid) return;
+    presetsGrid.innerHTML = '';
+
+    CURATED_PRESETS.forEach((preset) => {
+      const card = document.createElement('div');
+      card.className = 'preset-card';
+
+      let swatchesHtml = '';
+      preset.hexes.forEach((hex) => {
+        swatchesHtml += `<div class="preset-swatch-dot" style="background-color: ${hex}"></div>`;
+      });
+
+      card.innerHTML = `
+        <div class="preset-card-top">
+          <span class="preset-name">${preset.name}</span>
+          <span class="preset-tag">${preset.tag}</span>
+        </div>
+        <div class="preset-swatches-row">
+          ${swatchesHtml}
+        </div>
+        <div class="preset-card-footer">
+          <span class="preset-cat">${preset.category}</span>
+          <span class="preset-action">Load →</span>
+        </div>
+      `;
+
+      card.addEventListener('click', () => {
+        loadPresetPalette(preset);
+        presetsDrawer?.classList.remove('drawer-open');
+        showToast(`Palette "${preset.name}" loaded!`);
+      });
+
+      presetsGrid.appendChild(card);
+    });
+  }
+
+  function loadPresetPalette(preset: CuratedPreset) {
+    palette = preset.hexes.map((hex, idx) => {
+      const ok = hexToOklch(hex) || { l: 0.6, c: 0.15, h: 200 };
+      return {
+        id: `preset-${idx}-${Math.random().toString(36).substring(2, 6)}`,
+        hex: hex.toUpperCase(),
+        l: ok.l,
+        c: ok.c,
+        h: ok.h,
+        isBase: idx === 0,
+        isLocked: false,
+      };
+    });
+
+    baseIndex = 0;
+    currentHarmony = preset.harmony;
+    harmonyButtons.forEach((b) => {
+      if (b.getAttribute('data-mode') === currentHarmony) {
+        b.classList.add('active');
+      } else {
+        b.classList.remove('active');
+      }
+    });
+
+    syncHashUrl();
+    renderAll();
+  }
+
+  function syncHashUrl() {
+    try {
+      const hexes = palette.map((p) => p.hex.replace('#', '')).join(',');
+      const hash = `harmony=${currentHarmony}&cvd=${currentCvdMode}&pins=${hexes}`;
+      history.replaceState(null, '', `#${hash}`);
+    } catch {
+      // Ignored
+    }
+  }
+
+  function parseHashUrl(): boolean {
+    try {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (!hash) return false;
+
+      const params = new URLSearchParams(hash);
+      const pinsStr = params.get('pins');
+      const harmonyStr = params.get('harmony');
+      const cvdStr = params.get('cvd');
+
+      if (cvdStr && ['normal', 'protanopia', 'deuteranopia', 'tritanopia', 'achromatopsia'].includes(cvdStr)) {
+        currentCvdMode = cvdStr as any;
+        cvdModeButtons.forEach((btn) => {
+          if (btn.getAttribute('data-cvd') === currentCvdMode) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+      }
+
+      if (harmonyStr) {
+        currentHarmony = harmonyStr;
+        harmonyButtons.forEach((b) => {
+          if (b.getAttribute('data-mode') === currentHarmony) {
+            b.classList.add('active');
+          } else {
+            b.classList.remove('active');
+          }
+        });
+      }
+
+      if (pinsStr) {
+        const hexList = pinsStr.split(',').map((h) => `#${h.trim().toUpperCase()}`);
+        if (hexList.length >= 2) {
+          palette = hexList.map((hex, idx) => {
+            const ok = hexToOklch(hex) || { l: 0.6, c: 0.15, h: 200 };
+            return {
+              id: `p${idx}-${Math.random().toString(36).substring(2, 6)}`,
+              hex,
+              l: ok.l,
+              c: ok.c,
+              h: ok.h,
+              isBase: idx === 0,
+              isLocked: false,
+            };
+          });
+          baseIndex = 0;
+          return true;
+        }
+      }
+    } catch {
+      // Fallback
+    }
+    return false;
+  }
+
+  function initDefaultPalette() {
+    const loadedFromHash = parseHashUrl();
+    if (loadedFromHash) {
+      renderAll();
+      return;
+    }
+
+    const baseHex = '#3B82F6';
+    const baseOk = hexToOklch(baseHex)!;
+
+    palette = [
+      { id: 'p0', hex: '#009FCA', l: 0.62, c: 0.18, h: (baseOk.h - 30 + 360) % 360, isBase: false, isLocked: false },
+      { id: 'p1', hex: '#238FF0', l: 0.62, c: 0.19, h: (baseOk.h - 15 + 360) % 360, isBase: false, isLocked: false },
+      { id: 'p2', hex: '#3B82F6', l: 0.62, c: 0.19, h: baseOk.h, isBase: true, isLocked: false },
+      { id: 'p3', hex: '#6374F5', l: 0.62, c: 0.19, h: (baseOk.h + 15 + 360) % 360, isBase: false, isLocked: false },
+      { id: 'p4', hex: '#8762EE', l: 0.62, c: 0.18, h: (baseOk.h + 30 + 360) % 360, isBase: false, isLocked: false },
+    ];
+    baseIndex = 2;
+    renderAll();
+  }
+
+  function drawWheelCanvas() {
+    const ctx = wheelCanvas.getContext('2d');
+    if (!ctx) return;
+
+    const width = wheelCanvas.width;
+    const height = wheelCanvas.height;
+    const cx = width / 2;
+    const cy = height / 2;
+    const radius = width / 2 - 16;
+
+    ctx.clearRect(0, 0, width, height);
+
+    for (let angle = 0; angle < 360; angle += 1) {
+      const startAngle = ((angle - 1.5) * Math.PI) / 180;
+      const endAngle = ((angle + 1.5) * Math.PI) / 180;
+
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+      const hexOuter = oklchToHex(0.68, 0.28, angle);
+      const hexInner = oklchToHex(0.95, 0.01, angle);
+
+      grad.addColorStop(0, hexInner);
+      grad.addColorStop(0.4, oklchToHex(0.82, 0.14, angle));
+      grad.addColorStop(1, hexOuter);
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, radius, startAngle, endAngle);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.25)' : 'rgba(255, 255, 255, 0.25)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    for (let frac of [0.33, 0.66, 1.0]) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * frac, 0, Math.PI * 2);
+      ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+  }
+
+  function getStageSize() {
+    if (!wheelInteractiveStage) {
+      return { width: 280, height: 280, cx: 140, cy: 140, maxRadius: 126 };
+    }
+    const rect = wheelInteractiveStage.getBoundingClientRect();
+    const width = rect.width || 280;
+    const height = rect.height || 280;
+    const cx = width / 2;
+    const cy = height / 2;
+    const maxRadius = Math.max(20, width / 2 - 14);
+    return { width, height, cx, cy, maxRadius };
+  }
+
+  function polarToStageCoords(h: number, c: number) {
+    const { cx, cy, maxRadius } = getStageSize();
+    const r = Math.min(1.0, Math.max(0.05, c / 0.28)) * maxRadius;
+    const rad = (h * Math.PI) / 180;
+    return {
+      x: cx + r * Math.cos(rad),
+      y: cy + r * Math.sin(rad),
+    };
+  }
+
+  function stageCoordsToPolar(x: number, y: number) {
+    const { cx, cy, maxRadius } = getStageSize();
+    const dx = x - cx;
+    const dy = y - cy;
+    let rad = Math.atan2(dy, dx);
+    let h = (rad * 180) / Math.PI;
+    if (h < 0) h += 360;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    const c = Math.min(0.37, Math.max(0.01, (dist / maxRadius) * 0.28));
+    return { h, c };
+  }
+
+  function renderWheelPins() {
+    wheelPinsLayer.innerHTML = '';
+    wheelSvgLines.innerHTML = '';
+
+    const { width, height, cx, cy } = getStageSize();
+    wheelSvgLines.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    wheelSvgLines.setAttribute('width', width.toString());
+    wheelSvgLines.setAttribute('height', height.toString());
+
+    let linesHtml = '';
+
+    palette.forEach((item) => {
+      const pos = polarToStageCoords(item.h, item.c);
+      const strokeColor = item.isLocked ? 'var(--color-warning, #F59E0B)' : item.isBase ? 'color-mix(in srgb, var(--text-primary, #FFFFFF) 85%, transparent)' : 'color-mix(in srgb, var(--text-primary, #FFFFFF) 45%, transparent)';
+      const strokeWidth = item.isBase ? '2.5' : '1.5';
+      const dashArray = item.isLocked ? '4 3' : 'none';
+
+      linesHtml += `<line x1="${cx}" y1="${cy}" x2="${pos.x}" y2="${pos.y}" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-dasharray="${dashArray}" />`;
+    });
+
+    if (currentHarmony === 'analogous') {
+      const sorted = [...palette].sort((a, b) => a.h - b.h);
+      for (let i = 0; i < sorted.length - 1; i++) {
+        const p1 = polarToStageCoords(sorted[i].h, sorted[i].c);
+        const p2 = polarToStageCoords(sorted[i + 1].h, sorted[i + 1].c);
+        linesHtml += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="color-mix(in srgb, var(--text-primary, #FFFFFF) 35%, transparent)" stroke-width="1.5" stroke-dasharray="2 2" />`;
+      }
+    } else if (currentHarmony === 'triadic' || currentHarmony === 'tetradic' || currentHarmony === 'square') {
+      const sorted = [...palette].sort((a, b) => a.h - b.h);
+      for (let i = 0; i < sorted.length; i++) {
+        const p1 = polarToStageCoords(sorted[i].h, sorted[i].c);
+        const p2 = polarToStageCoords(sorted[(i + 1) % sorted.length].h, sorted[(i + 1) % sorted.length].c);
+        linesHtml += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="color-mix(in srgb, var(--text-primary, #FFFFFF) 35%, transparent)" stroke-width="1.5" />`;
+      }
+    }
+
+    wheelSvgLines.innerHTML = linesHtml;
+
+    palette.forEach((item, idx) => {
+      const pos = polarToStageCoords(item.h, item.c);
+      const pin = document.createElement('div');
+      pin.className = `chroma-pin ${item.isBase ? 'pin-is-base' : ''} ${item.isLocked ? 'pin-is-locked' : ''}`;
+      pin.style.left = `${pos.x}px`;
+      pin.style.top = `${pos.y}px`;
+      pin.style.backgroundColor = getEffectiveHex(item.hex);
+      pin.setAttribute('data-index', idx.toString());
+
+      if (item.isBase) {
+        pin.innerHTML = `<span class="pin-inner-dot"></span>`;
+      } else if (item.isLocked) {
+        pin.innerHTML = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+      }
+
+      wheelPinsLayer.appendChild(pin);
+    });
+  }
+
+  function applyHarmonyConstellation(newBaseH: number, newBaseC: number) {
+    const base = palette[baseIndex] || palette[0];
+    base.h = newBaseH;
+    base.c = newBaseC;
+    base.hex = oklchToHex(base.l, base.c, base.h);
+
+    const N = palette.length;
+
+    if (currentHarmony === 'analogous') {
+      const step = 15;
+      palette.forEach((p, idx) => {
+        if (!p.isLocked && idx !== baseIndex) {
+          const offset = (idx - baseIndex) * step;
+          p.h = (base.h + offset + 360) % 360;
+          p.c = base.c;
+          p.hex = oklchToHex(p.l, p.c, p.h);
+        }
+      });
+    } else if (currentHarmony === 'monochromatic') {
+      palette.forEach((p, idx) => {
+        if (!p.isLocked && idx !== baseIndex) {
+          p.h = base.h;
+          const radialScale = 0.3 + (idx / Math.max(1, N - 1)) * 0.7;
+          p.c = Math.min(0.37, Math.max(0.02, base.c * radialScale));
+          p.hex = oklchToHex(p.l, p.c, p.h);
+        }
+      });
+    } else if (currentHarmony === 'triadic') {
+      palette.forEach((p, idx) => {
+        if (!p.isLocked && idx !== baseIndex) {
+          const slot = idx % 3;
+          p.h = (base.h + slot * 120 + 360) % 360;
+          p.c = base.c;
+          p.hex = oklchToHex(p.l, p.c, p.h);
+        }
+      });
+    } else if (currentHarmony === 'complementary') {
+      palette.forEach((p, idx) => {
+        if (!p.isLocked && idx !== baseIndex) {
+          const isOpposite = idx % 2 === 1;
+          p.h = isOpposite ? (base.h + 180 + 360) % 360 : base.h;
+          p.c = base.c;
+          p.hex = oklchToHex(p.l, p.c, p.h);
+        }
+      });
+    } else if (currentHarmony === 'split-complementary') {
+      const offsets = [0, 150, 210, 150, 210];
+      palette.forEach((p, idx) => {
+        if (!p.isLocked && idx !== baseIndex) {
+          const off = offsets[idx % offsets.length];
+          p.h = (base.h + off + 360) % 360;
+          p.c = base.c;
+          p.hex = oklchToHex(p.l, p.c, p.h);
+        }
+      });
+    } else if (currentHarmony === 'tetradic') {
+      const offsets = [0, 60, 180, 240, 60];
+      palette.forEach((p, idx) => {
+        if (!p.isLocked && idx !== baseIndex) {
+          const off = offsets[idx % offsets.length];
+          p.h = (base.h + off + 360) % 360;
+          p.c = base.c;
+          p.hex = oklchToHex(p.l, p.c, p.h);
+        }
+      });
+    } else if (currentHarmony === 'square') {
+      const offsets = [0, 90, 180, 270, 90];
+      palette.forEach((p, idx) => {
+        if (!p.isLocked && idx !== baseIndex) {
+          const off = offsets[idx % offsets.length];
+          p.h = (base.h + off + 360) % 360;
+          p.c = base.c;
+          p.hex = oklchToHex(p.l, p.c, p.h);
+        }
+      });
+    }
+
+    syncHashUrl();
+  }
+
+  function setupWheelDragListeners() {
+    let isDragging = false;
+    let draggedIndex = 0;
+
+    const handlePointerDown = (clientX: number, clientY: number) => {
+      const rect = wheelInteractiveStage.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      let closestIdx = -1;
+      let minDistance = 32;
+
+      palette.forEach((item, idx) => {
+        const pos = polarToStageCoords(item.h, item.c);
+        const dist = Math.hypot(x - pos.x, y - pos.y);
+        if (dist < minDistance) {
+          minDistance = dist;
+          closestIdx = idx;
+        }
+      });
+
+      if (closestIdx !== -1) {
+        draggedIndex = closestIdx;
+      } else {
+        draggedIndex = baseIndex;
+      }
+
+      isDragging = true;
+      handlePointerMove(clientX, clientY);
+    };
+
+    const handlePointerMove = (clientX: number, clientY: number) => {
+      if (!isDragging) return;
+
+      const rect = wheelInteractiveStage.getBoundingClientRect();
+      const stageW = rect.width || 280;
+      const stageH = rect.height || 280;
+      const x = Math.max(0, Math.min(stageW, clientX - rect.left));
+      const y = Math.max(0, Math.min(stageH, clientY - rect.top));
+
+      const { h, c } = stageCoordsToPolar(x, y);
+
+      if (currentHarmony === 'custom') {
+        const target = palette[draggedIndex];
+        if (!target.isLocked) {
+          target.h = h;
+          target.c = c;
+          target.hex = oklchToHex(target.l, target.c, target.h);
+        }
+      } else {
+        applyHarmonyConstellation(h, c);
+      }
+
+      renderAll();
+    };
+
+    const handlePointerUp = () => {
+      isDragging = false;
+    };
+
+    wheelInteractiveStage.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      handlePointerDown(e.clientX, e.clientY);
+
+      const onMouseMove = (moveEvent: MouseEvent) => {
+        handlePointerMove(moveEvent.clientX, moveEvent.clientY);
+      };
+
+      const onMouseUp = () => {
+        handlePointerUp();
+        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('mouseup', onMouseUp);
+      };
+
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('mouseup', onMouseUp);
+    });
+
+    wheelInteractiveStage.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        e.preventDefault();
+        const touch = e.touches[0];
+        handlePointerDown(touch.clientX, touch.clientY);
+      }
+    }, { passive: false });
+
+    window.addEventListener('touchmove', (e) => {
+      if (isDragging && e.touches.length === 1) {
+        const touch = e.touches[0];
+        handlePointerMove(touch.clientX, touch.clientY);
+      }
+    }, { passive: false });
+
+    window.addEventListener('touchend', handlePointerUp);
+
+    window.addEventListener('resize', () => {
+      renderWheelPins();
+    });
+  }
+
+  function isLightColor(hex: string): boolean {
+    const rgb = parseHex(hex);
+    if (!rgb) return false;
+    const r = rgb.r / 255;
+    const g = rgb.g / 255;
+    const b = rgb.b / 255;
+    const rLin = r <= 0.03928 ? r / 12.92 : Math.pow((r + 0.055) / 1.055, 2.4);
+    const gLin = g <= 0.03928 ? g / 12.92 : Math.pow((g + 0.055) / 1.055, 2.4);
+    const bLin = b <= 0.03928 ? b / 12.92 : Math.pow((b + 0.055) / 1.055, 2.4);
+    const L = 0.2126 * rLin + 0.7152 * gLin + 0.0722 * bLin;
+    return L > 0.38;
+  }
+
+  function renderPaletteCards() {
+    paletteSwatchesList.innerHTML = '';
+    if (swatchesCountBadge) {
+      swatchesCountBadge.textContent = `${palette.length} Colors`;
+    }
+    if (addSwatchBtn) {
+      addSwatchBtn.style.display = palette.length >= 10 ? 'none' : 'flex';
+    }
+
+    palette.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.setAttribute('draggable', 'false');
+      card.setAttribute('data-index', idx.toString());
+
+      const inGamut = isInGamut({ l: item.l, c: item.c, h: item.h }, 'srgb');
+      const cusp = findGamutCusp(item.h, 'srgb');
+
+      const displayHex = getEffectiveHex(item.hex);
+      const isCvdActive = currentCvdMode !== 'normal';
+
+      const whiteAudit = auditContrastHex('#FFFFFF', displayHex);
+      const apcaScore = whiteAudit ? Math.abs(whiteAudit.apca.lc).toFixed(0) : '0';
+      const isLight = isLightColor(displayHex);
+
+      const lockIconSvg = item.isLocked
+        ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`
+        : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>`;
+
+      card.className = `swatch-solid-card ${item.isBase ? 'swatch-solid-base' : ''} ${isLight ? 'theme-dark-ink' : 'theme-light-ink'}`;
+      card.style.backgroundColor = displayHex;
+
+      card.innerHTML = `
+        <div class="swatch-card-header">
+          <div class="swatch-card-left">
+            <div class="drag-handle-grip" title="Drag to reorder">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="8" cy="6" r="2"></circle>
+                <circle cx="16" cy="6" r="2"></circle>
+                <circle cx="8" cy="12" r="2"></circle>
+                <circle cx="16" cy="12" r="2"></circle>
+                <circle cx="8" cy="18" r="2"></circle>
+                <circle cx="16" cy="18" r="2"></circle>
+              </svg>
+            </div>
+
+            <div class="swatch-hex-picker-wrap" title="Click to pick color">
+              <span class="swatch-solid-hex">${displayHex}</span>
+              <input type="color" value="${item.hex}" class="hidden-native-picker" data-action="pick-color" />
+            </div>
+
+            ${item.isBase ? '<span class="swatch-solid-pill base-tag-pill">Base</span>' : ''}
+            ${isCvdActive ? `<span class="swatch-solid-pill cvd-tag-pill">orig: ${item.hex}</span>` : ''}
+            <span class="swatch-solid-pill lc-pill">Lc ${apcaScore}</span>
+            <span class="swatch-solid-pill gamut-pill" title="Cusp Max Chroma: ${cusp.max_chroma.toFixed(2)}">${inGamut ? 'sRGB' : 'P3'}</span>
+          </div>
+
+          <div class="swatch-card-actions" data-stop-drag="true">
+            <button class="swatch-icon-btn ${item.isBase ? 'is-base-active' : ''}" data-action="base" title="${item.isBase ? 'Active Base Color' : 'Set as Base Color'}" aria-label="Set as Base Color">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="${item.isBase ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="3.5" fill="currentColor"></circle>
+              </svg>
+            </button>
+            <button class="swatch-icon-btn" data-action="copy" title="Copy HEX Code" aria-label="Copy HEX Code">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+            <button class="swatch-icon-btn ${item.isLocked ? 'btn-is-locked' : ''}" data-action="lock" title="${item.isLocked ? 'Unlock Tone Slider' : 'Lock Tone Slider'}" aria-label="Toggle Tone Lock">
+              ${lockIconSvg}
+            </button>
+            <button class="swatch-icon-btn delete-btn" data-action="delete" ${palette.length <= 2 ? 'disabled' : ''} title="Delete Color" aria-label="Delete Color">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="swatch-tone-inline-bar" data-stop-drag="true">
+          <span class="tone-inline-label">Tone: ${(item.l * 100).toFixed(0)}%</span>
+          <input type="range" min="0.05" max="0.98" step="0.01" value="${item.l}" class="custom-range swatch-tone-slider" data-action="slider-tone" />
+        </div>
+      `;
+
+      const grip = card.querySelector('.drag-handle-grip') as HTMLElement;
+      grip?.addEventListener('mousedown', () => {
+        card.setAttribute('draggable', 'true');
+      });
+      grip?.addEventListener('touchstart', () => {
+        card.setAttribute('draggable', 'true');
+      }, { passive: true });
+
+      card.addEventListener('dragstart', (e) => {
+        if (card.getAttribute('draggable') !== 'true') {
+          e.preventDefault();
+          return;
+        }
+        draggedCardIndex = idx;
+        card.classList.add('is-dragging-card');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', idx.toString());
+        }
+      });
+
+      card.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        if (e.dataTransfer) {
+          e.dataTransfer.dropEffect = 'move';
+        }
+        card.classList.add('drag-over-target');
+      });
+
+      card.addEventListener('dragleave', () => {
+        card.classList.remove('drag-over-target');
+      });
+
+      card.addEventListener('drop', (e) => {
+        e.preventDefault();
+        card.classList.remove('drag-over-target');
+        if (draggedCardIndex !== null && draggedCardIndex !== idx) {
+          const movedItem = palette.splice(draggedCardIndex, 1)[0];
+          palette.splice(idx, 0, movedItem);
+          baseIndex = palette.findIndex((p) => p.isBase);
+          syncHashUrl();
+          renderAll();
+        }
+        draggedCardIndex = null;
+      });
+
+      card.addEventListener('dragend', () => {
+        card.classList.remove('is-dragging-card');
+        card.setAttribute('draggable', 'false');
+        draggedCardIndex = null;
+      });
+
+      card.querySelectorAll('[data-stop-drag="true"]').forEach((el) => {
+        el.addEventListener('mousedown', (e) => {
+          card.setAttribute('draggable', 'false');
+          e.stopPropagation();
+        });
+        el.addEventListener('touchstart', (e) => {
+          card.setAttribute('draggable', 'false');
+          e.stopPropagation();
+        });
+      });
+
+      card.querySelector('[data-action="base"]')?.addEventListener('click', () => {
+        palette.forEach((p) => (p.isBase = false));
+        item.isBase = true;
+        baseIndex = idx;
+        syncHashUrl();
+        renderAll();
+      });
+
+      card.querySelector('[data-action="lock"]')?.addEventListener('click', () => {
+        item.isLocked = !item.isLocked;
+        renderAll();
+      });
+
+      card.querySelector('[data-action="copy"]')?.addEventListener('click', () => {
+        navigator.clipboard.writeText(displayHex);
+        showToast(`Copied ${displayHex} to clipboard!`);
+        const btn = card.querySelector('[data-action="copy"]') as HTMLElement;
+        const prevHtml = btn.innerHTML;
+        btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"></path></svg>`;
+        setTimeout(() => {
+          btn.innerHTML = prevHtml;
+        }, 1200);
+      });
+
+      card.querySelector('[data-action="delete"]')?.addEventListener('click', () => {
+        if (palette.length > 2) {
+          const wasBase = item.isBase;
+          palette.splice(idx, 1);
+          if (wasBase) {
+            palette[0].isBase = true;
+            baseIndex = 0;
+          } else {
+            baseIndex = palette.findIndex((p) => p.isBase);
+          }
+          syncHashUrl();
+          renderAll();
+        }
+      });
+
+      const updateCardVisuals = () => {
+        const displayHex = getEffectiveHex(item.hex);
+        const isCvdActive = currentCvdMode !== 'normal';
+        const inGamut = isInGamut({ l: item.l, c: item.c, h: item.h }, 'srgb');
+        const cusp = findGamutCusp(item.h, 'srgb');
+        const whiteAudit = auditContrastHex('#FFFFFF', displayHex);
+        const apcaScore = whiteAudit ? Math.abs(whiteAudit.apca.lc).toFixed(0) : '0';
+        const isLight = isLightColor(displayHex);
+
+        card.style.backgroundColor = displayHex;
+        card.className = `swatch-solid-card ${item.isBase ? 'swatch-solid-base' : ''} ${isLight ? 'theme-dark-ink' : 'theme-light-ink'}`;
+
+        const hexLabel = card.querySelector('.swatch-solid-hex') as HTMLElement;
+        if (hexLabel) hexLabel.textContent = displayHex;
+
+        const cvdTag = card.querySelector('.cvd-tag-pill') as HTMLElement;
+        if (cvdTag) {
+          cvdTag.textContent = isCvdActive ? `orig: ${item.hex}` : '';
+          cvdTag.style.display = isCvdActive ? 'inline-flex' : 'none';
+        }
+
+        const lcPill = card.querySelector('.lc-pill') as HTMLElement;
+        if (lcPill) lcPill.textContent = `Lc ${apcaScore}`;
+
+        const gamutPill = card.querySelector('.gamut-pill') as HTMLElement;
+        if (gamutPill) {
+          gamutPill.textContent = inGamut ? 'sRGB' : 'P3';
+          gamutPill.title = `Cusp Max Chroma: ${cusp.max_chroma.toFixed(2)}`;
+        }
+
+        const toneLabel = card.querySelector('.tone-inline-label') as HTMLElement;
+        if (toneLabel) toneLabel.textContent = `Tone: ${(item.l * 100).toFixed(0)}%`;
+      };
+
+      const toneRange = card.querySelector('[data-action="slider-tone"]') as HTMLInputElement;
+      toneRange?.setAttribute('draggable', 'false');
+      toneRange?.addEventListener('dragstart', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      });
+      toneRange?.addEventListener('mousedown', (e) => {
+        card.setAttribute('draggable', 'false');
+        e.stopPropagation();
+      });
+      toneRange?.addEventListener('pointerdown', (e) => {
+        card.setAttribute('draggable', 'false');
+        e.stopPropagation();
+      });
+      toneRange?.addEventListener('input', () => {
+        item.l = parseFloat(toneRange.value);
+        item.hex = oklchToHex(item.l, item.c, item.h);
+        updateCardVisuals();
+        drawWheelCanvas();
+        renderWheelPins();
+        renderCvdMatrix();
+        updateBaseControls();
+        updateMockupUI();
+        updateBottomPanels();
+        syncHashUrl();
+      });
+
+      const nativePicker = card.querySelector('[data-action="pick-color"]') as HTMLInputElement;
+      nativePicker?.setAttribute('draggable', 'false');
+      nativePicker?.addEventListener('dragstart', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      });
+      nativePicker?.addEventListener('mousedown', (e) => {
+        card.setAttribute('draggable', 'false');
+        e.stopPropagation();
+      });
+      nativePicker?.addEventListener('pointerdown', (e) => {
+        card.setAttribute('draggable', 'false');
+        e.stopPropagation();
+      });
+      nativePicker?.addEventListener('input', () => {
+        const ok = hexToOklch(nativePicker.value);
+        if (ok) {
+          item.hex = nativePicker.value.toUpperCase();
+          item.l = ok.l;
+          item.c = ok.c;
+          item.h = ok.h;
+          if (toneRange) toneRange.value = item.l.toString();
+          updateCardVisuals();
+          drawWheelCanvas();
+          renderWheelPins();
+          renderCvdMatrix();
+          updateBaseControls();
+          updateMockupUI();
+          updateBottomPanels();
+          syncHashUrl();
+        }
+      });
+
+      paletteSwatchesList.appendChild(card);
+    });
+  }
+
+  function updateBaseControls() {
+    const base = palette[baseIndex] || palette[0];
+    baseColorSquare.style.backgroundColor = getEffectiveHex(base.hex);
+    baseNativePicker.value = base.hex;
+    baseHexInput.value = base.hex.replace(/^#/, '');
+
+    const harmonyNameMap: Record<string, string> = {
+      analogous: 'Analogous',
+      monochromatic: 'Monochromatic',
+      triadic: 'Triadic',
+      complementary: 'Complementary',
+      'split-complementary': 'Split Complementary',
+      tetradic: 'Tetradic',
+      square: 'Square',
+      custom: 'Custom',
+    };
+    currentHarmonyLabel.textContent = harmonyNameMap[currentHarmony] || currentHarmony;
+  }
+
+  function hexToOklab(hex: string): { l: number; a: number; b: number } {
+    const ok = hexToOklch(hex);
+    if (!ok) return { l: 0, a: 0, b: 0 };
+    const hRad = (ok.h * Math.PI) / 180;
+    return {
+      l: ok.l,
+      a: ok.c * Math.cos(hRad),
+      b: ok.c * Math.sin(hRad),
+    };
+  }
+
+  function oklabDeltaE(c1: { l: number; a: number; b: number }, c2: { l: number; a: number; b: number }): number {
+    const dl = c1.l - c2.l;
+    const da = c1.a - c2.a;
+    const db = c1.b - c2.b;
+    return Math.sqrt(dl * dl + da * da + db * db) * 100;
+  }
+
+  function updateMockupUI() {
+    const base = palette[baseIndex] || palette[0];
+    const c0 = getEffectiveHex(palette[0]?.hex || base.hex);
+    const c1 = getEffectiveHex(palette[1]?.hex || palette[0]?.hex || base.hex);
+    const c2 = getEffectiveHex(palette[2]?.hex || palette[1]?.hex || base.hex);
+    const c3 = getEffectiveHex(palette[3]?.hex || palette[2]?.hex || base.hex);
+    const c4 = getEffectiveHex(palette[4]?.hex || palette[3]?.hex || base.hex);
+    const brandHex = getEffectiveHex(base.hex);
+
+    const isDark = currentMockupTheme === 'dark';
+
+    // Container & Background
+    if (mockupCanvasContainer) {
+      mockupCanvasContainer.classList.toggle('is-theme-light', !isDark);
+      mockupCanvasContainer.classList.toggle('is-theme-dark', isDark);
+    }
+
+    if (mockupLogoDot) {
+      mockupLogoDot.style.backgroundColor = brandHex;
+    }
+
+    // Active tab button styling
+    const activeNavBtn = document.querySelector<HTMLButtonElement>('.mockup-nav-item.active');
+    if (activeNavBtn) {
+      activeNavBtn.style.color = brandHex;
+    }
+
+    if (mockupAvatar) {
+      mockupAvatar.style.backgroundColor = c1;
+      mockupAvatar.style.color = 'var(--text-on-accent, #FFFFFF)';
+    }
+
+    // View 1: Overview KPIs
+    if (mockupGrowthBadge) {
+      mockupGrowthBadge.style.backgroundColor = `${c0}25`;
+      mockupGrowthBadge.style.color = c0;
+      mockupGrowthBadge.style.border = `1px solid ${c0}50`;
+    }
+
+    if (mockupAccentBadge) {
+      mockupAccentBadge.style.backgroundColor = `${c3}25`;
+      mockupAccentBadge.style.color = c3;
+      mockupAccentBadge.style.border = `1px solid ${c3}50`;
+    }
+
+    if (mockupBarFill1) mockupBarFill1.style.backgroundColor = c0;
+    if (mockupBarFill2) mockupBarFill2.style.backgroundColor = brandHex;
+    if (mockupBarFill3) mockupBarFill3.style.backgroundColor = c3;
+
+    if (mockupPillTag) {
+      mockupPillTag.style.backgroundColor = `${brandHex}20`;
+      mockupPillTag.style.color = brandHex;
+      mockupPillTag.style.border = `1px solid ${brandHex}50`;
+    }
+
+    if (mockupMainBtn) {
+      mockupMainBtn.style.backgroundColor = brandHex;
+      mockupMainBtn.style.color = 'var(--text-on-accent, #FFFFFF)';
+      mockupMainBtn.style.boxShadow = isDark
+        ? '0 2px 8px color-mix(in srgb, var(--shadow-base, #000000) 25%, transparent)'
+        : '0 2px 8px rgba(0, 0, 0, 0.15)';
+    }
+
+    if (mockupTextInput) {
+      mockupTextInput.style.borderColor = `${brandHex}60`;
+    }
+
+    if (mockupInputBtn) {
+      mockupInputBtn.style.backgroundColor = brandHex;
+      mockupInputBtn.style.color = 'var(--text-on-accent, #FFFFFF)';
+    }
+
+    if (mockupPillActive) {
+      mockupPillActive.style.backgroundColor = `${c0}20`;
+      mockupPillActive.style.color = c0;
+      mockupPillActive.style.border = `1px solid ${c0}40`;
+    }
+
+    if (mockupPillNeutral) {
+      mockupPillNeutral.style.backgroundColor = `${c1}20`;
+      mockupPillNeutral.style.color = c1;
+      mockupPillNeutral.style.border = `1px solid ${c1}40`;
+    }
+
+    if (mockupPillAccent) {
+      mockupPillAccent.style.backgroundColor = `${c4}20`;
+      mockupPillAccent.style.color = c4;
+      mockupPillAccent.style.border = `1px solid ${c4}40`;
+    }
+
+    if (mockupGradientBar) {
+      mockupGradientBar.style.background = `linear-gradient(90deg, ${c0}, ${c1}, ${brandHex}, ${c3}, ${c4})`;
+    }
+
+    // View 2: Sales View Elements
+    const salesGrowthBadge = document.getElementById('sales-growth-badge');
+    const salesAcvBadge = document.getElementById('sales-acv-badge');
+    const salesExpansionBadge = document.getElementById('sales-expansion-badge');
+    const salesBarFill1 = document.getElementById('sales-bar-fill-1');
+    const salesBarFill2 = document.getElementById('sales-bar-fill-2');
+    const salesBarFill3 = document.getElementById('sales-bar-fill-3');
+    const salesLegendDot = document.getElementById('sales-legend-dot');
+    const salesGradStop0 = document.getElementById('sales-grad-stop-0');
+    const salesGradStop1 = document.getElementById('sales-grad-stop-1');
+    const salesChartStroke = document.getElementById('sales-chart-stroke-path');
+    const salesChartCircle = document.getElementById('sales-chart-circle');
+    const salesHighlightTag = document.getElementById('sales-highlight-tag');
+    const salesPillTag = document.getElementById('sales-pill-tag');
+
+    if (salesGrowthBadge) {
+      salesGrowthBadge.style.backgroundColor = `${c0}25`;
+      salesGrowthBadge.style.color = c0;
+      salesGrowthBadge.style.border = `1px solid ${c0}50`;
+    }
+    if (salesAcvBadge) {
+      salesAcvBadge.style.backgroundColor = `${brandHex}25`;
+      salesAcvBadge.style.color = brandHex;
+      salesAcvBadge.style.border = `1px solid ${brandHex}50`;
+    }
+    if (salesExpansionBadge) {
+      salesExpansionBadge.style.backgroundColor = `${c3}25`;
+      salesExpansionBadge.style.color = c3;
+      salesExpansionBadge.style.border = `1px solid ${c3}50`;
+    }
+    if (salesBarFill1) salesBarFill1.style.backgroundColor = c0;
+    if (salesBarFill2) salesBarFill2.style.backgroundColor = brandHex;
+    if (salesBarFill3) salesBarFill3.style.backgroundColor = c3;
+
+    if (salesLegendDot) salesLegendDot.style.backgroundColor = brandHex;
+    if (salesGradStop0) salesGradStop0.setAttribute('stop-color', brandHex);
+    if (salesGradStop1) salesGradStop1.setAttribute('stop-color', brandHex);
+    if (salesChartStroke) salesChartStroke.setAttribute('stroke', brandHex);
+    if (salesChartCircle) {
+      salesChartCircle.setAttribute('stroke', brandHex);
+      salesChartCircle.setAttribute('fill', isDark ? '#080B11' : '#FFFFFF');
+    }
+    if (salesHighlightTag) salesHighlightTag.style.color = brandHex;
+
+    if (salesPillTag) {
+      salesPillTag.style.backgroundColor = `${c1}20`;
+      salesPillTag.style.color = c1;
+      salesPillTag.style.border = `1px solid ${c1}50`;
+    }
+
+    const tier0 = document.getElementById('tier-bar-0');
+    const tier1 = document.getElementById('tier-bar-1');
+    const tier2 = document.getElementById('tier-bar-2');
+    const tier3 = document.getElementById('tier-bar-3');
+    if (tier0) tier0.style.backgroundColor = brandHex;
+    if (tier1) tier1.style.backgroundColor = c1;
+    if (tier2) tier2.style.backgroundColor = c2;
+    if (tier3) tier3.style.backgroundColor = c3;
+
+    // View 3: Customers View Elements
+    const custFilterAll = document.getElementById('cust-filter-all');
+    if (custFilterAll) {
+      custFilterAll.style.backgroundColor = `${brandHex}20`;
+      custFilterAll.style.color = brandHex;
+      custFilterAll.style.borderColor = `${brandHex}50`;
+    }
+
+    const custAvColors = [brandHex, c1, c2, c3, c4];
+    for (let i = 1; i <= 5; i++) {
+      const av = document.getElementById(`cust-av-${i}`);
+      if (av) {
+        av.style.backgroundColor = custAvColors[(i - 1) % custAvColors.length];
+        av.style.color = '#FFFFFF';
+      }
+      const badge = document.getElementById(`cust-badge-${i}`);
+      if (badge) {
+        const badgeColor = i === 3 ? c1 : i === 4 ? c3 : brandHex;
+        badge.style.backgroundColor = `${badgeColor}20`;
+        badge.style.color = badgeColor;
+        badge.style.border = `1px solid ${badgeColor}40`;
+      }
+      const btn = document.getElementById(`cust-btn-${i}`);
+      if (btn) {
+        btn.style.backgroundColor = isDark ? `${brandHex}25` : `${brandHex}15`;
+        btn.style.color = brandHex;
+        btn.style.border = `1px solid ${brandHex}40`;
+      }
+      const score = document.getElementById(`cust-score-${i}`);
+      if (score) {
+        score.style.backgroundColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.04)';
+        score.style.color = isDark ? '#E2E8F0' : '#1E293B';
+        score.style.border = isDark ? '1px solid #1E293B' : '1px solid #CBD5E1';
+      }
+    }
+
+    const surfaceBg = isDark ? '#080B11' : '#FFFFFF';
+    const audit = auditContrastHex(brandHex, surfaceBg);
+    if (audit && mockupWcagRatioDisplay) {
+      mockupWcagRatioDisplay.textContent = `${audit.wcag.ratio.toFixed(1)} : 1`;
+      if (mockupStatusBadge) {
+        const passAAA = audit.wcag.normal_aaa;
+        const passAA = audit.wcag.normal_aa;
+        mockupStatusBadge.textContent = passAAA ? 'AAA Pass' : passAA ? 'AA Pass' : 'Low Contrast';
+        mockupStatusBadge.style.color = passAA ? (isDark ? '#4ADE80' : '#16A34A') : '#EF4444';
+        mockupStatusBadge.style.backgroundColor = passAA 
+          ? (isDark ? 'rgba(74, 222, 128, 0.15)' : 'rgba(22, 163, 74, 0.12)')
+          : 'rgba(239, 68, 68, 0.15)';
+        mockupStatusBadge.style.borderColor = passAA 
+          ? (isDark ? 'rgba(74, 222, 128, 0.3)' : 'rgba(22, 163, 74, 0.3)')
+          : 'rgba(239, 68, 68, 0.4)';
+      }
+    }
+  }
+
+  function renderAuditAndCvdDegradation(customFg?: string, customBg?: string) {
+    const base = palette[baseIndex] || palette[0];
+    const baseHex = getEffectiveHex(base.hex);
+
+    const fg = (customFg || (fgInput ? fgInput.value : baseHex) || baseHex).trim();
+    const bg = (customBg || (bgInput ? bgInput.value : '#0A0D14') || '#0A0D14').trim();
+
+    if (fgInput && fgInput.value !== fg) fgInput.value = fg;
+    if (fgPicker && fgPicker.value !== fg && /^#[0-9A-Fa-f]{6}$/.test(fg)) fgPicker.value = fg;
+    if (bgInput && bgInput.value !== bg) bgInput.value = bg;
+    if (bgPicker && bgPicker.value !== bg && /^#[0-9A-Fa-f]{6}$/.test(bg)) bgPicker.value = bg;
+
+    if (previewBox) previewBox.style.backgroundColor = bg;
+    if (previewHeadline) previewHeadline.style.color = fg;
+    if (previewBody) previewBody.style.color = fg;
+
+    const result = auditContrastHex(fg, bg);
+    if (result) {
+      if (wcagRatioVal) wcagRatioVal.textContent = `${result.wcag.ratio.toFixed(2)}:1`;
+      if (wcagOverallBadge) {
+        const pass = result.wcag.normal_aa;
+        wcagOverallBadge.className = `column-badge ${pass ? 'badge-pass' : 'badge-fail'}`;
+        wcagOverallBadge.textContent = pass ? (result.wcag.normal_aaa ? 'AAA PASS' : 'AA PASS') : 'FAIL';
+      }
+
+      const updateBadge = (el: HTMLElement | null, pass: boolean) => {
+        if (!el) return;
+        el.className = `badge ${pass ? 'badge-pass' : 'badge-fail'}`;
+        el.textContent = pass ? 'PASS' : 'FAIL';
+      };
+
+      updateBadge(badgeWcagNormalAa, result.wcag.normal_aa);
+      updateBadge(badgeWcagLargeAa, result.wcag.large_aa);
+      updateBadge(badgeWcagNormalAaa, result.wcag.normal_aaa);
+      updateBadge(badgeWcagLargeAaa, result.wcag.large_aaa);
+
+      if (apcaLcVal) apcaLcVal.textContent = `${result.apca.lc > 0 ? '+' : ''}${result.apca.lc.toFixed(1)} Lc`;
+      if (apcaOverallBadge) {
+        const pass = result.apca.body_text || result.apca.fluent_text;
+        apcaOverallBadge.className = `column-badge ${pass ? 'badge-pass' : 'badge-fail'}`;
+        apcaOverallBadge.textContent = result.apca.body_text ? 'BODY PASS' : (result.apca.fluent_text ? 'FLUENT PASS' : 'FAIL');
+      }
+
+      updateBadge(badgeApcaBody, result.apca.body_text);
+      updateBadge(badgeApcaFluent, result.apca.fluent_text);
+      updateBadge(badgeApcaLarge, result.apca.large_text);
+      updateBadge(badgeApcaNonText, result.apca.non_text);
+    }
+
+    // Quick Surface Reference Gates on White (#FFFFFF) & Dark (#0A0D14)
+    const onWhite = auditContrastHex(fg, '#FFFFFF');
+    const onBlack = auditContrastHex(fg, '#0A0D14');
+
+    if (onWhite && metricWcagWhite && badgesWhite) {
+      metricWcagWhite.textContent = `${onWhite.wcag.ratio.toFixed(2)}:1`;
+      badgesWhite.innerHTML = `
+        <span class="badge ${onWhite.wcag.normal_aa ? 'badge-pass' : 'badge-fail'}">AA: ${onWhite.wcag.normal_aa ? 'PASS' : 'FAIL'}</span>
+        <span class="badge ${onWhite.apca.body_text ? 'badge-pass' : 'badge-fail'}">APCA: ${onWhite.apca.body_text ? 'PASS' : 'FAIL'}</span>
+      `;
+    }
+
+    if (onBlack && metricWcagBlack && badgesBlack) {
+      metricWcagBlack.textContent = `${onBlack.wcag.ratio.toFixed(2)}:1`;
+      badgesBlack.innerHTML = `
+        <span class="badge ${onBlack.wcag.normal_aa ? 'badge-pass' : 'badge-fail'}">AA: ${onBlack.wcag.normal_aa ? 'PASS' : 'FAIL'}</span>
+        <span class="badge ${onBlack.apca.body_text ? 'badge-pass' : 'badge-fail'}">APCA: ${onBlack.apca.body_text ? 'PASS' : 'FAIL'}</span>
+      `;
+    }
+
+    // Optimal Text Ink Calculation
+    const whiteAudit = auditContrastHex('#FFFFFF', fg);
+    const blackAudit = auditContrastHex('#000000', fg);
+    const whiteScore = whiteAudit ? Math.abs(whiteAudit.apca.lc) : 0;
+    const blackScore = blackAudit ? Math.abs(blackAudit.apca.lc) : 0;
+
+    if (inkNameText && inkDot) {
+      if (whiteScore >= blackScore) {
+        inkNameText.textContent = `White Ink (#FFF) | Lc ${whiteScore.toFixed(1)}`;
+        inkDot.style.backgroundColor = '#FFFFFF';
+      } else {
+        inkNameText.textContent = `Dark Ink (#0A0D14) | Lc ${blackScore.toFixed(1)}`;
+        inkDot.style.backgroundColor = '#0A0D14';
+      }
+    }
+
+    // CVD Contrast Simulation (Machado 2009 Model)
+    if (cvdAuditCardsGrid) {
+      cvdAuditCardsGrid.innerHTML = '';
+      const cvdList: { type: CvdType; name: string; desc: string }[] = [
+        { type: 'protanopia', name: 'Protanopia', desc: 'L-cone (Red) · 1.0% males' },
+        { type: 'deuteranopia', name: 'Deuteranopia', desc: 'M-cone (Green) · 5.0% males' },
+        { type: 'tritanopia', name: 'Tritanopia', desc: 'S-cone (Blue) · <0.01% pop.' },
+        { type: 'achromatopsia', name: 'Achromatopsia', desc: 'Monochromacy · 0.003% pop.' },
+      ];
+
+      cvdList.forEach((cvd) => {
+        const cvdRes = auditCvdContrast(fg, bg, cvd.type, 1.0);
+        if (!cvdRes) return;
+
+        const card = document.createElement('div');
+        card.className = 'cvd-audit-card';
+        card.innerHTML = `
+          <div class="cvd-card-top">
+            <div class="cvd-card-info">
+              <div class="cvd-card-title">${cvd.name}</div>
+              <div class="cvd-card-desc">${cvd.desc}</div>
+            </div>
+            <span class="badge ${cvdRes.wcag.normal_aa ? 'badge-pass' : 'badge-fail'}">
+              ${cvdRes.wcag.normal_aa ? 'AA PASS' : 'AA FAIL'}
+            </span>
+          </div>
+
+          <div class="cvd-sample-box" style="background-color: ${cvdRes.simulated_bg}; color: ${cvdRes.simulated_fg}">
+            <div class="cvd-sample-head">Aa Simulated View</div>
+            <div class="cvd-sample-body">Readability under ${cvd.name}</div>
+          </div>
+
+          <div class="cvd-metrics-row">
+            <div class="cvd-metric-box cvd-metric-box-full">
+              <span class="cvd-m-label">Simulated Pair</span>
+              <span class="cvd-m-val">${cvdRes.simulated_fg} / ${cvdRes.simulated_bg}</span>
+            </div>
+            <div class="cvd-metric-box">
+              <span class="cvd-m-label">WCAG Ratio</span>
+              <span class="cvd-m-val">${cvdRes.wcag.ratio.toFixed(2)}:1</span>
+            </div>
+            <div class="cvd-metric-box">
+              <span class="cvd-m-label">APCA Lc</span>
+              <span class="cvd-m-val">${cvdRes.apca.lc > 0 ? '+' : ''}${cvdRes.apca.lc.toFixed(1)}</span>
+            </div>
+          </div>
+        `;
+
+        cvdAuditCardsGrid.appendChild(card);
+      });
+    }
+  }
+
+  function updateBottomPanels() {
+    const base = palette[baseIndex] || palette[0];
+    const baseHex = getEffectiveHex(base.hex);
+
+    // Sync auditor with active base color
+    renderAuditAndCvdDegradation(baseHex);
+
+    // Global Health Summary
+    const onWhite = auditContrastHex(baseHex, '#FFFFFF');
+    const onBlack = auditContrastHex(baseHex, '#0A0D14');
+    const whiteAudit = auditContrastHex('#FFFFFF', baseHex);
+    const blackAudit = auditContrastHex('#000000', baseHex);
+    const whiteScore = whiteAudit ? Math.abs(whiteAudit.apca.lc) : 0;
+    const blackScore = blackAudit ? Math.abs(blackAudit.apca.lc) : 0;
+
+    const allInSrgb = palette.every((p) => isInGamut({ l: p.l, c: p.c, h: p.h }, 'srgb'));
+    const allPassAa = onWhite?.wcag.normal_aa || onBlack?.wcag.normal_aa;
+
+    if (globalHealthText) {
+      globalHealthText.textContent = allPassAa
+        ? `100% WCAG AA Validated (APCA Lc ${Math.max(whiteScore, blackScore).toFixed(0)})`
+        : `Warning: Contrast below 4.5:1 (Adjust tone)`;
+    }
+
+    if (gamutSummaryBadge) {
+      gamutSummaryBadge.innerHTML = allInSrgb
+        ? `<span>sRGB & Display P3 Safe</span>`
+        : `<span style="color:var(--gamut-wide);">Wide Gamut (Display P3)</span>`;
+    }
+
+    const tokens = generateDesignTokens(base.hex);
+    if (tokens) {
+      const formatted = exportTokens(tokens, currentFormat as any);
+      tokensCodeOutput.textContent = formatted;
+    }
+  }
+
+  function renderCvdMatrix() {
+    if (!cvdMatrixGrid) return;
+    cvdMatrixGrid.innerHTML = '';
+
+    const modes: { key: string; label: string; sub: string }[] = [
+      { key: 'normal', label: 'Standard Vision', sub: 'Trichromat' },
+      { key: 'protanopia', label: 'Protanopia', sub: 'No L-Cones (Red)' },
+      { key: 'deuteranopia', label: 'Deuteranopia', sub: 'No M-Cones (Green)' },
+      { key: 'tritanopia', label: 'Tritanopia', sub: 'No S-Cones (Blue)' },
+      { key: 'achromatopsia', label: 'Achromatopsia', sub: 'Monochromatic (Rods)' },
+    ];
+
+    modes.forEach((mode) => {
+      const col = document.createElement('div');
+      col.className = `cvd-matrix-col ${currentCvdMode === mode.key ? 'cvd-matrix-col-active' : ''}`;
+
+      // 1. Calculate simulated hex for all palette items
+      const simulatedHexes = palette.map((p) => {
+        if (mode.key === 'normal') return p.hex;
+        const rgb = parseHex(p.hex) || { r: 0, g: 0, b: 0 };
+        const sim = simulateCvd(rgb, mode.key as CvdType, 1.0);
+        return rgbToHex(sim);
+      });
+
+      // 2. Compute OKLab coordinates for each simulated color
+      const oklabs = simulatedHexes.map((hex) => hexToOklab(hex));
+
+      // 3. Compute pairwise Delta E to all other colors in this column
+      const minDeltaEs = oklabs.map((c1, i) => {
+        let minD = 999;
+        oklabs.forEach((c2, j) => {
+          if (i !== j) {
+            const d = oklabDeltaE(c1, c2);
+            if (d < minD) minD = d;
+          }
+        });
+        return minD === 999 ? 100 : minD;
+      });
+
+      const hasCollision = minDeltaEs.some((d) => d < 3.0);
+      const hasWarning = !hasCollision && minDeltaEs.some((d) => d >= 3.0 && d < 6.0);
+
+      let swatchesHtml = '';
+      simulatedHexes.forEach((hex, idx) => {
+        const dE = minDeltaEs[idx];
+        const isCollision = dE < 3.0;
+        const isWarning = !isCollision && dE < 6.0;
+
+        let statusClass = 'cvd-swatch-pass';
+        let badgeHtml = '';
+
+        if (isCollision) {
+          statusClass = 'cvd-swatch-collision';
+          badgeHtml = `<span class="badge-collision" title="Indistinguishable in this space: ΔE ${dE.toFixed(1)} < 3.0 (Collision)">Collision · ΔE ${dE.toFixed(1)}</span>`;
+        } else if (isWarning) {
+          statusClass = 'cvd-swatch-warning';
+          badgeHtml = `<span class="badge-warning" title="Low distinction: 3.0 ≤ ΔE ${dE.toFixed(1)} < 6.0">Low Dist · ΔE ${dE.toFixed(1)}</span>`;
+        } else {
+          statusClass = 'cvd-swatch-pass';
+          badgeHtml = `<span class="badge-pass" title="Sufficient distinction: ΔE ${dE.toFixed(1)} ≥ 6.0">Safe · ΔE ${dE.toFixed(1)}</span>`;
+        }
+
+        swatchesHtml += `
+          <div class="cvd-swatch-item ${statusClass}" title="${isCollision ? 'Visual Collision Detected! Colors collapse into nearly identical shades under this deficiency.' : ''}">
+            <div class="cvd-swatch-chip" style="background-color: ${hex}"></div>
+            <div class="cvd-swatch-info">
+              <span class="cvd-swatch-hex">${hex}</span>
+              ${badgeHtml}
+            </div>
+          </div>
+        `;
+      });
+
+      col.innerHTML = `
+        <div class="cvd-col-header">
+          <div class="cvd-col-header-top">
+            <div class="cvd-col-title">${mode.label}</div>
+            ${hasCollision 
+              ? '<span class="badge-collision-pill" title="Palette swatches collapse under this vision deficiency">Collision</span>' 
+              : hasWarning 
+                ? '<span class="badge-warning-pill" title="Low color distinction under this vision deficiency">Warning</span>' 
+                : '<span class="badge-pass-pill" title="All colors remain distinct in this vision space">Pass</span>'}
+          </div>
+          <div class="cvd-col-sub">${mode.sub}</div>
+        </div>
+        <div class="cvd-col-items">
+          ${swatchesHtml}
+        </div>
+      `;
+
+      cvdMatrixGrid.appendChild(col);
+    });
+  }
+
+  function renderAll() {
+    drawWheelCanvas();
+    renderWheelPins();
+    renderPaletteCards();
+    renderCvdMatrix();
+    updateBaseControls();
+    updateMockupUI();
+    updateBottomPanels();
+  }
+
+  // Event Listeners
+  cvdModeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      cvdModeButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCvdMode = (btn.getAttribute('data-cvd') as any) || 'normal';
+      const labelMap: Record<string, string> = {
+        normal: 'Standard Vision',
+        protanopia: 'Protanopia Active (No L)',
+        deuteranopia: 'Deuteranopia Active (No M)',
+        tritanopia: 'Tritanopia Active (No S)',
+        achromatopsia: 'Achromatopsia Active (Mono)',
+      };
+      if (cvdActiveLabel) {
+        cvdActiveLabel.textContent = labelMap[currentCvdMode] || currentCvdMode;
+      }
+      syncHashUrl();
+      renderAll();
+    });
+  });
+
+  baseHexInput.addEventListener('input', () => {
+    const val = baseHexInput.value.trim();
+    if (/^[0-9A-Fa-f]{6}$/.test(val)) {
+      const fullHex = `#${val}`.toUpperCase();
+      const ok = hexToOklch(fullHex);
+      if (ok) {
+        if (currentHarmony === 'custom') {
+          const base = palette[baseIndex] || palette[0];
+          base.hex = fullHex;
+          base.l = ok.l;
+          base.c = ok.c;
+          base.h = ok.h;
+        } else {
+          applyHarmonyConstellation(ok.h, ok.c);
+        }
+        syncHashUrl();
+        renderAll();
+      }
+    }
+  });
+
+  baseNativePicker.addEventListener('input', () => {
+    const ok = hexToOklch(baseNativePicker.value);
+    if (ok) {
+      if (currentHarmony === 'custom') {
+        const base = palette[baseIndex] || palette[0];
+        base.hex = baseNativePicker.value.toUpperCase();
+        base.l = ok.l;
+        base.c = ok.c;
+        base.h = ok.h;
+      } else {
+        applyHarmonyConstellation(ok.h, ok.c);
+      }
+      syncHashUrl();
+      renderAll();
+    }
+  });
+
+  eyedropperBtn.addEventListener('click', async () => {
+    if ('EyeDropper' in window) {
+      try {
+        const eyeDropper = new (window as any).EyeDropper();
+        const result = await eyeDropper.open();
+        if (result?.sRGBHex) {
+          const ok = hexToOklch(result.sRGBHex);
+          if (ok) {
+            if (currentHarmony === 'custom') {
+              const base = palette[baseIndex] || palette[0];
+              base.hex = result.sRGBHex.toUpperCase();
+              base.l = ok.l;
+              base.c = ok.c;
+              base.h = ok.h;
+            } else {
+              applyHarmonyConstellation(ok.h, ok.c);
+            }
+            syncHashUrl();
+            renderAll();
+          }
+        }
+      } catch {
+        // User cancelled
+      }
+    } else {
+      baseNativePicker.click();
+    }
+  });
+
+  randomizeBtn.addEventListener('click', () => {
+    const randomH = Math.floor(Math.random() * 360);
+    const randomC = 0.12 + Math.random() * 0.14;
+    applyHarmonyConstellation(randomH, randomC);
+    syncHashUrl();
+    renderAll();
+  });
+
+  addSwatchBtn.addEventListener('click', () => {
+    if (palette.length < 10) {
+      const base = palette[baseIndex] || palette[0];
+      const newH = (base.h + palette.length * 35 + 360) % 360;
+      const hex = oklchToHex(base.l, base.c, newH);
+      palette.push({
+        id: Math.random().toString(36).substring(2, 9),
+        hex,
+        l: base.l,
+        c: base.c,
+        h: newH,
+        isBase: false,
+        isLocked: false,
+      });
+      syncHashUrl();
+      renderAll();
+    }
+  });
+
+  harmonyButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      harmonyButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentHarmony = btn.getAttribute('data-mode') || 'analogous';
+      if (currentHarmony !== 'custom') {
+        const base = palette[baseIndex] || palette[0];
+        applyHarmonyConstellation(base.h, base.c);
+      }
+      syncHashUrl();
+      renderAll();
+    });
+  });
+
+  tokenTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tokenTabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentFormat = tab.getAttribute('data-format') || 'css';
+      updateBottomPanels();
+    });
+  });
+
+  copyTokensBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(tokensCodeOutput.textContent || '');
+    const prev = copyTokensBtn.innerHTML;
+    copyTokensBtn.innerHTML = `<span>Copied!</span>`;
+    setTimeout(() => {
+      copyTokensBtn.innerHTML = prev;
+    }, 2000);
+  });
+
+  downloadTokensBtn.addEventListener('click', () => {
+    const text = tokensCodeOutput.textContent || '';
+    const extMap: Record<string, string> = {
+      css: 'css',
+      'tailwind-v4': 'css',
+      'tailwind-v3': 'js',
+      'figma-tokens': 'json',
+      'style-dictionary': 'json',
+      swift: 'swift',
+      'android-xml': 'xml',
+    };
+    const ext = extMap[currentFormat] || 'txt';
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `colorust-tokens.${ext}`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  imageFileInput.addEventListener('change', (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const ctx = extractCanvas.getContext('2d');
+        if (!ctx) return;
+        extractCanvas.width = 120;
+        extractCanvas.height = 120;
+        ctx.drawImage(img, 0, 0, 120, 120);
+        const imgData = ctx.getImageData(0, 0, 120, 120).data;
+
+        const quantized = quantizeImage(imgData, 5, 15);
+        if (quantized && quantized.length > 0) {
+          palette = quantized.map((q, idx) => ({
+            id: Math.random().toString(36).substring(2, 9),
+            hex: rgbToHex(q.rgb),
+            l: q.oklch.l,
+            c: q.oklch.c,
+            h: q.oklch.h,
+            isBase: idx === 0,
+            isLocked: false,
+          }));
+          baseIndex = 0;
+          currentHarmony = 'custom';
+          harmonyButtons.forEach((b) => {
+            if (b.getAttribute('data-mode') === 'custom') {
+              b.classList.add('active');
+            } else {
+              b.classList.remove('active');
+            }
+          });
+          syncHashUrl();
+          renderAll();
+          showToast('Palette extracted with OKLab K-Means!');
+        }
+      };
+      img.src = event.target?.result as string;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Presets & Share Handlers
+  togglePresetsBtn?.addEventListener('click', () => {
+    presetsDrawer?.classList.toggle('drawer-open');
+  });
+
+  closePresetsBtn?.addEventListener('click', () => {
+    presetsDrawer?.classList.remove('drawer-open');
+  });
+
+  sharePaletteBtn?.addEventListener('click', () => {
+    syncHashUrl();
+    navigator.clipboard.writeText(window.location.href);
+    showToast('Palette link copied to clipboard!');
+  });
+
+  // Mockup Theme Switchers
+  mockupThemeDarkBtn?.addEventListener('click', () => {
+    currentMockupTheme = 'dark';
+    mockupThemeDarkBtn.classList.add('active');
+    mockupThemeLightBtn.classList.remove('active');
+    updateMockupUI();
+  });
+
+  mockupThemeLightBtn?.addEventListener('click', () => {
+    currentMockupTheme = 'light';
+    mockupThemeLightBtn.classList.add('active');
+    mockupThemeDarkBtn.classList.remove('active');
+    updateMockupUI();
+  });
+
+  mockupInputBtn?.addEventListener('click', () => {
+    navigator.clipboard.writeText(mockupTextInput.value);
+    showToast('Token copied!');
+  });
+
+  // Mockup Tab Navigation Handlers
+  const mockupNavItems = document.querySelectorAll<HTMLButtonElement>('.mockup-nav-item');
+  const mockupViews: Record<string, HTMLElement | null> = {
+    overview: document.getElementById('mockup-view-overview'),
+    sales: document.getElementById('mockup-view-sales'),
+    customers: document.getElementById('mockup-view-customers'),
+  };
+
+  mockupNavItems.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-mockup-tab') || 'overview';
+      mockupNavItems.forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        if (b !== btn) {
+          b.style.color = '';
+        }
+      });
+      Object.entries(mockupViews).forEach(([key, el]) => {
+        if (el) {
+          el.style.display = key === tab ? 'flex' : 'none';
+        }
+      });
+      updateMockupUI();
+    });
+  });
+
+  // Customer Filter Pills
+  const custFilterPills = document.querySelectorAll<HTMLElement>('.table-filter-pill');
+  custFilterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      custFilterPills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      showToast(`Filter: ${pill.textContent?.trim()}`);
+    });
+  });
+
+  // Customer Action Buttons
+  const custActionBtns = document.querySelectorAll<HTMLButtonElement>('.cust-btn-action');
+  custActionBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const row = btn.closest('tr');
+      const company = row?.querySelector('.cust-company')?.textContent || 'Account';
+      showToast(`Auditing compliance for ${company}...`);
+    });
+  });
+
+  // Detailed Auditor Color Pair Listeners
+  fgPicker?.addEventListener('input', () => {
+    if (fgInput) fgInput.value = fgPicker.value.toUpperCase();
+    renderAuditAndCvdDegradation(fgPicker.value.toUpperCase(), bgInput?.value);
+  });
+
+  bgPicker?.addEventListener('input', () => {
+    if (bgInput) bgInput.value = bgPicker.value.toUpperCase();
+    renderAuditAndCvdDegradation(fgInput?.value, bgPicker.value.toUpperCase());
+  });
+
+  fgInput?.addEventListener('input', () => {
+    const val = fgInput.value.trim();
+    if (/^#[0-9A-Fa-f]{6}$/.test(val) && fgPicker) {
+      fgPicker.value = val;
+    }
+    renderAuditAndCvdDegradation(val, bgInput?.value);
+  });
+
+  bgInput?.addEventListener('input', () => {
+    const val = bgInput.value.trim();
+    if (/^#[0-9A-Fa-f]{6}$/.test(val) && bgPicker) {
+      bgPicker.value = val;
+    }
+    renderAuditAndCvdDegradation(fgInput?.value, val);
+  });
+
+  window.addEventListener('colorust-theme-changed', () => {
+    drawWheelCanvas();
+    renderWheelPins();
+  });
+
+  setupWheelDragListeners();
+  renderPresets();
+  initDefaultPalette();
+</script>
+
+<style is:global>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  .studio-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 12px 0 48px 0;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Card Headers & Titles */
+  .card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .card-title {
+    font-size: clamp(15px, 4vw, 17px);
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin: 0;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .card-subtitle {
+    font-size: clamp(11.5px, 3vw, 12.5px);
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-top: 2px;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Toast Notification */
+  .studio-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 16px;
+    left: 16px;
+    margin: 0 auto;
+    width: fit-content;
+    max-width: min(380px, calc(100vw - 32px));
+    background: var(--bg-surface-glass);
+    border: 1px solid color-mix(in srgb, var(--brand-primary, #3B82F6) 40%, transparent);
+    box-shadow: 0 12px 36px color-mix(in srgb, var(--shadow-base, #000000) 60%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-on-accent, #FFFFFF);
+    padding: 10px 18px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-sizing: border-box;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 9999;
+    transform: translateY(100px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .studio-toast.toast-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Top Toolbar */
+  .studio-top-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--radius-lg);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .toolbar-left, .toolbar-right {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .health-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-success);
+    background: color-mix(in srgb, var(--color-success) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-success) 25%, transparent);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+  }
+
+
+  .gamut-summary-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+  }
+
+  .btn-share-pill {
+    background: color-mix(in srgb, var(--brand-primary) 15%, transparent) !important;
+    border-color: color-mix(in srgb, var(--brand-primary) 35%, transparent) !important;
+    color: var(--brand-light, #2563EB) !important;
+  }
+
+  .btn-share-pill:hover {
+    background: color-mix(in srgb, var(--brand-primary) 25%, transparent) !important;
+    color: var(--text-primary) !important;
+  }
+
+  /* Presets Drawer */
+  .presets-drawer {
+    display: none;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    border-color: color-mix(in srgb, var(--brand-primary) 30%, transparent);
+    background: var(--bg-surface-elevated);
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .presets-drawer.drawer-open {
+    display: block;
+  }
+
+  .presets-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .presets-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .presets-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .close-presets-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .close-presets-btn:hover {
+    color: var(--text-primary);
+  }
+
+  .presets-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .preset-card {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .preset-card:hover {
+    background: color-mix(in srgb, var(--brand-primary) 8%, var(--bg-surface-elevated));
+    border-color: color-mix(in srgb, var(--brand-primary) 50%, transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--shadow-base, #000000) 20%, transparent);
+  }
+
+  .preset-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .preset-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .preset-tag {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--brand-primary) 15%, transparent);
+    color: var(--brand-light, #2563EB);
+    border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent);
+  }
+
+  .preset-swatches-row {
+    display: flex;
+    height: 22px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .preset-swatch-dot {
+    flex: 1;
+    height: 100%;
+  }
+
+  .preset-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .preset-action {
+    color: var(--brand-light, #2563EB);
+    font-weight: 600;
+  }
+
+  /* Main Grid */
+  .studio-main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .wheel-card-box, .palette-card-box {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .card-top-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-tag-title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .harmony-rule-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-light, #2563EB);
+    background: color-mix(in srgb, var(--brand-primary) 15%, transparent);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent);
+  }
+
+  .wheel-outer-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px 0;
+  }
+
+  .wheel-interactive-stage {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--shadow-base, #000000) 40%, transparent);
+    cursor: crosshair;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .chromatic-canvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: block;
+    pointer-events: none;
+  }
+
+  .chromatic-svg-overlay, .chromatic-pins-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .wheel-center-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow-base, #000000) 40%, transparent);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* PINS STYLING */
+  .chroma-pin {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    border: 2.5px solid var(--bg-surface);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--shadow-base, #000000) 50%, transparent);
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    transition: transform 0.1s ease;
+    box-sizing: border-box;
+    z-index: 10;
+  }
+
+  .chroma-pin:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    z-index: 20;
+  }
+
+  .chroma-pin.pin-is-base {
+    width: 28px;
+    height: 28px;
+    border-width: 3px;
+    border-color: var(--bg-surface);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--shadow-base, #000000) 50%, transparent);
+    z-index: 15;
+  }
+
+  .pin-inner-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+  }
+
+  .chroma-pin.pin-is-locked {
+    border-color: var(--color-warning);
+  }
+
+  .pin-lock-symbol {
+    font-size: 10px;
+  }
+
+  .base-control-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 8px 12px;
+  }
+
+  .base-swatch-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .base-color-square {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    position: relative;
+    border: 2px solid var(--border-subtle);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--shadow-base, #000000) 20%, transparent);
+    cursor: pointer;
+  }
+
+  .hidden-native-picker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .base-hex-display {
+    display: flex;
+    align-items: center;
+  }
+
+  .base-hex-hash {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .base-hex-field {
+    width: 80px;
+    border: none;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    outline: none;
+    text-transform: uppercase;
+  }
+
+  .base-buttons-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-action-icon-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: var(--radius-full);
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .btn-action-icon-pill:hover {
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 15%, var(--bg-surface-elevated));
+    color: var(--brand-light, #60A5FA);
+    border-color: var(--brand-primary, #3B82F6);
+    transform: scale(1.05);
+  }
+
+  .btn-action-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: var(--radius-full);
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-action-pill:hover {
+    background: color-mix(in srgb, var(--brand-primary) 8%, var(--bg-surface-elevated));
+    color: var(--text-primary);
+    border-color: color-mix(in srgb, var(--brand-primary) 30%, transparent);
+  }
+
+  .sub-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .harmony-tags-carousel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 4px 8px 4px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .harmony-tags-carousel::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .harmony-tags-carousel::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: var(--radius-full);
+  }
+
+  .harmony-tag-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    transition: all 0.15s ease;
+  }
+
+  .harmony-tag-btn:hover {
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 12%, var(--bg-surface-elevated));
+    color: var(--text-primary);
+    border-color: color-mix(in srgb, var(--brand-primary, #3B82F6) 40%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .harmony-tag-btn.active {
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 18%, transparent);
+    border-color: var(--brand-primary, #3B82F6);
+    color: var(--brand-light, #60A5FA);
+    font-weight: 700;
+  }
+
+  .harmony-icon {
+    font-size: 15px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wheel-action-pills-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .image-dropzone-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px dashed var(--border-subtle);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .image-dropzone-pill:hover {
+    border-color: var(--brand-primary, #3B82F6);
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 5%, transparent);
+  }
+
+  .export-tokens-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    background: transparent;
+    user-select: none;
+  }
+
+  .export-tokens-pill:hover {
+    border-color: var(--brand-primary, #3B82F6);
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 5%, transparent);
+  }
+
+  .file-hidden-input {
+    display: none;
+  }
+
+  .palette-top-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .drag-hint-pill {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .swatches-count-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-primary);
+    background: color-mix(in srgb, var(--brand-primary) 15%, transparent);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent);
+  }
+
+  .palette-swatches-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Dashed Add Swatch Card */
+  .add-swatch-dashed-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: 10px;
+    border: 2px dashed var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-elevated);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .add-swatch-dashed-card:hover {
+    border-color: var(--brand-primary);
+    background: color-mix(in srgb, var(--brand-primary) 10%, transparent);
+    color: var(--brand-light, #2563EB);
+  }
+
+  .add-swatch-dashed-card:active {
+    transform: scale(0.99);
+  }
+
+  /* ADOBE COLOR STYLE SOLID SWATCH CARDS */
+  .swatch-solid-card {
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.15s ease;
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--text-on-accent, #FFFFFF) 15%, transparent);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--shadow-base, #000000) 25%, transparent);
+    user-select: none;
+  }
+
+  .swatch-solid-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--shadow-base, #000000) 35%, transparent);
+  }
+
+  .swatch-solid-card.swatch-solid-base {
+    border: 2px solid var(--text-on-accent, #FFFFFF);
+    box-shadow: 0 0 0 2px var(--brand-primary), 0 6px 20px color-mix(in srgb, var(--shadow-base, #000000) 40%, transparent);
+  }
+
+  .swatch-solid-card.is-dragging-card {
+    opacity: 0.4;
+    border-style: dashed;
+  }
+
+  .swatch-solid-card.drag-over-target {
+    transform: scale(1.02);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--shadow-base, #000000) 40%, transparent);
+  }
+
+  /* Light Ink Theme (Dark / Saturated Background) */
+  .swatch-solid-card.theme-light-ink {
+    color: var(--swatch-ink-light, #FFFFFF);
+  }
+
+  .swatch-solid-card.theme-light-ink .drag-handle-grip {
+    color: color-mix(in srgb, var(--swatch-ink-light, #FFFFFF) 75%, transparent);
+  }
+
+  .swatch-solid-card.theme-light-ink .swatch-solid-hex {
+    color: var(--swatch-ink-light, #FFFFFF);
+    text-shadow: 0 1px 3px color-mix(in srgb, var(--shadow-base, #000000) 40%, transparent);
+  }
+
+  .swatch-solid-card.theme-light-ink .swatch-solid-pill {
+    background: color-mix(in srgb, var(--swatch-ink-light, #FFFFFF) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--swatch-ink-light, #FFFFFF) 28%, transparent);
+    color: var(--swatch-ink-light, #FFFFFF);
+  }
+
+  .swatch-solid-card.theme-light-ink .swatch-action-pill,
+  .swatch-solid-card.theme-light-ink .swatch-icon-btn {
+    background: color-mix(in srgb, var(--swatch-ink-light, #FFFFFF) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--swatch-ink-light, #FFFFFF) 26%, transparent);
+    color: var(--swatch-ink-light, #FFFFFF);
+  }
+
+  .swatch-solid-card.theme-light-ink .swatch-action-pill:hover,
+  .swatch-solid-card.theme-light-ink .swatch-icon-btn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--swatch-ink-light, #FFFFFF) 28%, transparent);
+  }
+
+  .swatch-solid-card.theme-light-ink .swatch-action-pill.is-base-active {
+    background: var(--swatch-ink-light, #FFFFFF);
+    color: var(--swatch-ink-dark, #0F172A) !important;
+    border-color: var(--swatch-ink-light, #FFFFFF);
+    font-weight: 700;
+  }
+
+  .swatch-solid-card.theme-light-ink .tone-inline-label {
+    color: color-mix(in srgb, var(--swatch-ink-light, #FFFFFF) 85%, transparent);
+  }
+
+  .swatch-solid-card.theme-light-ink .swatch-tone-slider {
+    background: color-mix(in srgb, var(--swatch-ink-light, #FFFFFF) 25%, transparent);
+  }
+
+  /* Dark Ink Theme (Bright / Pastel Background) */
+  .swatch-solid-card.theme-dark-ink {
+    color: var(--swatch-ink-dark, #0F172A);
+  }
+
+  .swatch-solid-card.theme-dark-ink .drag-handle-grip {
+    color: color-mix(in srgb, var(--shadow-base, #000000) 65%, transparent);
+  }
+
+  .swatch-solid-card.theme-dark-ink .swatch-solid-hex {
+    color: var(--swatch-ink-dark, #0F172A);
+  }
+
+  .swatch-solid-card.theme-dark-ink .swatch-solid-pill {
+    background: color-mix(in srgb, var(--shadow-base, #000000) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--shadow-base, #000000) 22%, transparent);
+    color: var(--swatch-ink-dark, #0F172A);
+  }
+
+  .swatch-solid-card.theme-dark-ink .swatch-action-pill,
+  .swatch-solid-card.theme-dark-ink .swatch-icon-btn {
+    background: color-mix(in srgb, var(--shadow-base, #000000) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--shadow-base, #000000) 22%, transparent);
+    color: var(--swatch-ink-dark, #0F172A);
+  }
+
+  .swatch-solid-card.theme-dark-ink .swatch-action-pill:hover,
+  .swatch-solid-card.theme-dark-ink .swatch-icon-btn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--shadow-base, #000000) 22%, transparent);
+  }
+
+  .swatch-solid-card.theme-dark-ink .swatch-action-pill.is-base-active {
+    background: var(--swatch-ink-dark, #0F172A);
+    color: var(--swatch-ink-light, #FFFFFF) !important;
+    border-color: var(--swatch-ink-dark, #0F172A);
+    font-weight: 700;
+  }
+
+  .swatch-solid-card.theme-dark-ink .tone-inline-label {
+    color: color-mix(in srgb, var(--shadow-base, #000000) 75%, transparent);
+  }
+
+  .swatch-solid-card.theme-dark-ink .swatch-tone-slider {
+    background: color-mix(in srgb, var(--shadow-base, #000000) 20%, transparent);
+  }
+
+  .swatch-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .swatch-card-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .swatch-hex-picker-wrap {
+    position: relative;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .swatch-solid-hex {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--text-on-accent, #FFFFFF) 10%, transparent);
+  }
+
+  .swatch-solid-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .swatch-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .swatch-action-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .swatch-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .swatch-icon-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .swatch-tone-inline-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .tone-inline-label {
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+    min-width: 65px;
+  }
+
+  .swatch-tone-slider {
+    flex: 1;
+    height: 6px;
+    border-radius: var(--radius-full);
+  }
+
+  .drag-handle-grip {
+    cursor: grab;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .drag-handle-grip:active {
+    cursor: grabbing;
+  }
+
+  /* CVD Selector Bar */
+  .cvd-selector-container {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cvd-header-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cvd-active-status {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand-light, #2563EB);
+    background: color-mix(in srgb, var(--brand-primary) 15%, transparent);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent);
+  }
+
+  .cvd-modes-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cvd-mode-btn {
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .cvd-mode-btn:hover {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--brand-primary) 8%, var(--bg-surface));
+  }
+
+  .cvd-mode-btn.active {
+    background: color-mix(in srgb, var(--brand-primary) 15%, transparent);
+    border-color: var(--brand-primary);
+    color: var(--brand-light, #2563EB);
+    font-weight: 700;
+  }
+
+  .cvd-sub-badge {
+    font-size: 9px;
+    opacity: 0.7;
+  }
+
+  .swatch-orig-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .swatch-gamut-pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: var(--radius-full);
+  }
+
+  .gamut-srgb {
+    background: color-mix(in srgb, var(--color-success) 15%, transparent);
+    color: var(--color-success);
+    border: 1px solid color-mix(in srgb, var(--color-success) 30%, transparent);
+  }
+
+  .gamut-p3 {
+    background: color-mix(in srgb, var(--gamut-wide) 15%, transparent);
+    color: var(--gamut-wide);
+    border: 1px solid color-mix(in srgb, var(--gamut-wide) 30%, transparent);
+  }
+
+  /* CVD Multimodal Panel */
+  .cvd-matrix-panel {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .cvd-matrix-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cvd-matrix-col {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.2s ease;
+  }
+
+  .cvd-matrix-col-active {
+    border-color: color-mix(in srgb, var(--brand-primary, #3B82F6) 60%, transparent);
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 8%, var(--bg-surface-elevated));
+  }
+
+  .cvd-col-header {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 8px;
+  }
+
+  .cvd-col-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+
+  .cvd-col-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .cvd-col-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .cvd-col-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cvd-swatch-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+  }
+
+  .cvd-swatch-item.cvd-swatch-collision {
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    background: rgba(239, 68, 68, 0.04) !important;
+    box-shadow: none !important;
+  }
+
+  .cvd-swatch-item.cvd-swatch-warning {
+    border: 1px solid rgba(245, 158, 11, 0.25) !important;
+    background: rgba(245, 158, 11, 0.03) !important;
+    box-shadow: none !important;
+  }
+
+  .cvd-swatch-item.cvd-swatch-pass {
+    border-color: var(--border-subtle);
+  }
+
+  .cvd-swatch-chip {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+  }
+
+  .cvd-swatch-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .cvd-swatch-hex {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  .badge-collision {
+    font-size: 9.5px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: #F87171 !important;
+    background: rgba(239, 68, 68, 0.08) !important;
+    border: 1px solid rgba(239, 68, 68, 0.2) !important;
+    padding: 0.5px 5px;
+    border-radius: 3px;
+    width: fit-content;
+    line-height: 1.3;
+  }
+
+  .badge-warning {
+    font-size: 9.5px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: #FBBF24 !important;
+    background: rgba(245, 158, 11, 0.08) !important;
+    border: 1px solid rgba(245, 158, 11, 0.18) !important;
+    padding: 0.5px 5px;
+    border-radius: 3px;
+    width: fit-content;
+    line-height: 1.3;
+  }
+
+  .badge-pass {
+    font-size: 9.5px;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: #64748B !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0.5px 0;
+    width: fit-content;
+    line-height: 1.3;
+  }
+
+  .badge-collision-pill {
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+    padding: 1px 7px;
+    border-radius: 9999px;
+    background: rgba(239, 68, 68, 0.1) !important;
+    color: #F87171 !important;
+    border: 1px solid rgba(239, 68, 68, 0.25) !important;
+  }
+
+  .badge-warning-pill {
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+    padding: 1px 7px;
+    border-radius: 9999px;
+    background: rgba(245, 158, 11, 0.1) !important;
+    color: #FBBF24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.22) !important;
+  }
+
+  .badge-pass-pill {
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+    padding: 1px 7px;
+    border-radius: 9999px;
+    background: rgba(16, 185, 129, 0.1) !important;
+    color: #34D399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.2) !important;
+  }
+
+  /* UI SHOWCASE PANEL & MOCKUP CANVAS */
+  .ui-showcase-panel {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .ui-mockup-controls {
+    display: flex;
+    align-items: center;
+  }
+
+  .theme-toggle-group {
+    display: flex;
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    padding: 3px;
+  }
+
+  .theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .theme-toggle-btn.active {
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 18%, transparent);
+    color: var(--brand-light, #60A5FA);
+    font-weight: 700;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--shadow-base, #000000) 10%, transparent);
+  }
+
+  .mockup-canvas-wrapper {
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: all 0.3s ease;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* Dark Theme Mode */
+  .mockup-canvas-wrapper.is-theme-dark {
+    background: #080B11 !important;
+    color: #F1F5F9 !important;
+    border: 1px solid #1E293B !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .mockup-app-bar {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid #1E293B !important;
+    color: #F1F5F9 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .mockup-brand-title {
+    color: #F1F5F9 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .mockup-nav-item {
+    color: #94A3B8 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .mockup-kpi-card,
+  .mockup-canvas-wrapper.is-theme-dark .mockup-feature-box,
+  .mockup-canvas-wrapper.is-theme-dark .mockup-form-box,
+  .mockup-canvas-wrapper.is-theme-dark .mockup-table-card {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid #1E293B !important;
+    color: #F1F5F9 !important;
+    box-shadow: none !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .kpi-label,
+  .mockup-canvas-wrapper.is-theme-dark .form-field-label,
+  .mockup-canvas-wrapper.is-theme-dark .progress-label-row,
+  .mockup-canvas-wrapper.is-theme-dark .sales-chart-sub,
+  .mockup-canvas-wrapper.is-theme-dark .tier-title {
+    color: #94A3B8 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .kpi-num,
+  .mockup-canvas-wrapper.is-theme-dark .feature-card-heading,
+  .mockup-canvas-wrapper.is-theme-dark .cust-company,
+  .mockup-canvas-wrapper.is-theme-dark .tier-amount,
+  .mockup-canvas-wrapper.is-theme-dark .cust-val-mrr {
+    color: #F8FAFC !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .kpi-bar-track {
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .feature-card-summary {
+    color: #94A3B8 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .mockup-btn-outline {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #F1F5F9 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .mockup-text-input,
+  .mockup-canvas-wrapper.is-theme-dark .table-search-wrapper {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #F1F5F9 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .mockup-data-table th {
+    color: #64748B !important;
+    border-color: #1E293B !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .mockup-data-table td {
+    border-color: rgba(30, 41, 59, 0.6) !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-dark .table-filter-pill {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid #1E293B !important;
+    color: #94A3B8 !important;
+  }
+
+  /* Light Theme Mode */
+  .mockup-canvas-wrapper.is-theme-light {
+    background: #F8FAFC !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.02) !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .mockup-app-bar {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #0F172A !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .mockup-brand-title {
+    color: #0F172A !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .mockup-nav-item {
+    color: #64748B !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .mockup-nav-item:hover {
+    color: #0F172A !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .mockup-kpi-card,
+  .mockup-canvas-wrapper.is-theme-light .mockup-feature-box,
+  .mockup-canvas-wrapper.is-theme-light .mockup-form-box,
+  .mockup-canvas-wrapper.is-theme-light .mockup-table-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #0F172A !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .kpi-label,
+  .mockup-canvas-wrapper.is-theme-light .form-field-label,
+  .mockup-canvas-wrapper.is-theme-light .progress-label-row,
+  .mockup-canvas-wrapper.is-theme-light .sales-chart-sub,
+  .mockup-canvas-wrapper.is-theme-light .tier-title {
+    color: #64748B !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .kpi-num,
+  .mockup-canvas-wrapper.is-theme-light .feature-card-heading,
+  .mockup-canvas-wrapper.is-theme-light .cust-company,
+  .mockup-canvas-wrapper.is-theme-light .tier-amount,
+  .mockup-canvas-wrapper.is-theme-light .cust-val-mrr {
+    color: #0F172A !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .kpi-bar-track {
+    background: #E2E8F0 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .feature-card-summary {
+    color: #475569 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .mockup-btn-outline {
+    background: #F1F5F9 !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #334155 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .mockup-text-input,
+  .mockup-canvas-wrapper.is-theme-light .table-search-wrapper {
+    background: #F1F5F9 !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #0F172A !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .mockup-data-table th {
+    color: #64748B !important;
+    border-color: #E2E8F0 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .mockup-data-table td {
+    border-color: #F1F5F9 !important;
+  }
+
+  .mockup-canvas-wrapper.is-theme-light .table-filter-pill {
+    background: #F1F5F9 !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #64748B !important;
+  }
+
+  .mockup-app-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .mockup-brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .mockup-logo-mark {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .mockup-brand-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .mockup-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    order: 3;
+    width: 100%;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 8px;
+    margin-top: 2px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mockup-nav-item {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.7;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    border: none;
+    color: inherit;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .mockup-nav-item:hover {
+    opacity: 1;
+  }
+
+  .mockup-nav-item.active {
+    opacity: 1;
+    font-weight: 700;
+    background: var(--bg-surface-elevated);
+  }
+
+  .mockup-user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-left: auto;
+    order: 2;
+  }
+
+  .mockup-kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mockup-kpi-card {
+    padding: 14px;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .kpi-value-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .kpi-num {
+    font-size: 22px;
+    font-weight: 800;
+    font-family: var(--font-mono);
+  }
+
+  .kpi-growth-badge, .kpi-status-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+  }
+
+  .kpi-bar-track {
+    height: 6px;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+
+  .kpi-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease;
+  }
+
+  .mockup-content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mockup-feature-box, .mockup-form-box {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 100%;
+  }
+
+  .feature-tag-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mockup-pill-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.06em;
+  }
+
+  .feature-stars {
+    font-size: 12px;
+    color: var(--color-warning);
+    font-weight: 600;
+  }
+
+  .feature-card-heading {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .feature-card-summary {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .feature-action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .mockup-btn-brand {
+    padding: 9px 18px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .mockup-btn-brand:hover {
+    transform: translateY(-1px);
+  }
+
+  .mockup-btn-outline {
+    padding: 9px 18px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .form-row-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-field-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .form-input-wrapper {
+    display: flex;
+    gap: 8px;
+  }
+
+  .mockup-text-input {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    outline: none;
+  }
+
+  .mockup-input-btn {
+    padding: 8px 14px;
+    border-radius: var(--radius-md);
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .form-switches-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .mockup-badge-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+  }
+
+  .form-progress-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .progress-label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .mockup-gradient-bar {
+    height: 10px;
+    border-radius: var(--radius-full);
+  }
+
+  .mockup-view {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Sales View Components */
+  .sales-chart-card {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 100%;
+  }
+
+  .sales-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .sales-chart-sub {
+    font-size: 11px;
+    margin-top: 2px;
+    display: block;
+  }
+
+  .sales-chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .sales-legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .sales-svg-stage {
+    width: 100%;
+    position: relative;
+    margin: 4px 0 2px;
+  }
+
+  .sales-area-svg {
+    width: 100%;
+    height: 120px;
+    overflow: visible;
+    display: block;
+  }
+
+  .chart-grid-line {
+    stroke: currentColor;
+    opacity: 0.12;
+  }
+
+  .sales-chart-axis-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 6px;
+    opacity: 0.8;
+  }
+
+  .sales-highlight-val {
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+
+  .sales-tiers-card {
+    padding: 16px;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 100%;
+  }
+
+  .sales-tiers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sales-pill-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.05em;
+  }
+
+  .sales-tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    justify-content: space-around;
+  }
+
+  .tier-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tier-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .tier-amount {
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  /* Customers View Table Components */
+  .mockup-table-card {
+    padding: 14px;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .table-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .table-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .table-search-input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 12px;
+    color: inherit;
+    width: 100%;
+  }
+
+  .table-filters {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .table-filter-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .table-scroll-stage {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mockup-data-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .mockup-data-table th {
+    padding: 8px 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid;
+  }
+
+  .mockup-data-table td {
+    padding: 10px 10px;
+    border-bottom: 1px solid;
+    vertical-align: middle;
+  }
+
+  .cust-profile-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cust-av {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .cust-details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cust-company {
+    font-weight: 700;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .cust-domain {
+    font-size: 10.5px;
+    opacity: 0.6;
+    white-space: nowrap;
+  }
+
+  .cust-tier-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+  }
+
+  .cust-val-mrr {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .cust-apca-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .cust-btn-action {
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .cust-btn-action:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Bottom Section: Unified Auditor & Token Exporter Full-Width Panels */
+  .auditor-panel {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .auditor-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .audit-subpanel {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .panel-inner-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .color-inputs-duo {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .color-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .field-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .input-with-swatch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 4px 8px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .color-dot-picker {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background: transparent;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .input-with-swatch .text-input {
+    border: none;
+    background: transparent;
+    padding: 4px 0;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-primary);
+    width: 100%;
+    outline: none;
+    min-width: 0;
+  }
+
+  .audit-preview-box {
+    border-radius: var(--radius-md);
+    padding: 14px;
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 80px;
+    transition: background-color 0.15s ease;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .preview-headline {
+    font-size: clamp(15px, 4vw, 18px);
+    font-weight: 700;
+    margin: 0;
+    transition: color 0.15s ease;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .preview-body {
+    font-size: clamp(11px, 3vw, 12px);
+    line-height: 1.45;
+    opacity: 0.9;
+    margin: 0;
+    transition: color 0.15s ease;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .auditor-quick-gates {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: auto;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .quick-gate-chip {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .gate-chip-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .gate-chip-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .gate-chip-val {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .gate-badges {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .ink-chip-content {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .ink-pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+  }
+
+  .metrics-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .metric-column {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .column-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .column-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  .huge-metric {
+    font-size: clamp(20px, 5vw, 24px);
+    font-weight: 800;
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+  }
+
+  .criteria-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .criteria-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-secondary);
+    gap: 6px;
+  }
+
+  .cvd-simulation-subpanel {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sub-header {
+    margin-bottom: 4px;
+  }
+
+  .cvd-audit-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cvd-audit-card {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cvd-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 8px;
+    gap: 8px;
+    min-height: 44px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .cvd-card-top .badge {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+
+  .cvd-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .cvd-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .cvd-card-desc {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    line-height: 1.3;
+    word-break: break-word;
+  }
+
+  .cvd-sample-box {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-height: 52px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .cvd-sample-head {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .cvd-sample-body {
+    font-size: 10.5px;
+    opacity: 0.9;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+
+  .cvd-metrics-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .cvd-metric-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .cvd-metric-box-full {
+    grid-column: auto;
+  }
+
+  .cvd-m-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .cvd-m-val {
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .token-exporter-panel {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  .token-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .token-tab {
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .token-tab:hover {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 8%, var(--bg-surface-elevated));
+    border-color: color-mix(in srgb, var(--brand-primary, #3B82F6) 30%, transparent);
+  }
+
+  .token-tab.active {
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 15%, transparent);
+    border-color: var(--brand-primary, #3B82F6);
+    color: var(--brand-light, #60A5FA);
+    font-weight: 600;
+  }
+
+  .code-viewer-container {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    overflow: auto;
+    max-height: 420px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .code-block {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre;
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    align-self: flex-start;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--brand-primary, #3B82F6);
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 8%, var(--bg-surface-elevated));
+  }
+
+  .download-footer {
+    display: flex;
+    width: 100%;
+  }
+
+  .download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 16px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    background: var(--bg-surface-elevated);
+    user-select: none;
+  }
+
+  .download-btn:hover {
+    border-color: var(--brand-primary, #3B82F6);
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 8%, var(--bg-surface-elevated));
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==========================================================================
+     PROGRESSIVE ENHANCEMENT: BREAKPOINTS (Tablet, Laptop, Desktop)
+     ========================================================================== */
+
+  /* 480px+: Landscape phones & phablets */
+  @media (min-width: 480px) {
+    .color-inputs-duo {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .base-control-bar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .base-buttons-row {
+      display: flex;
+      width: auto;
+    }
+
+    .cvd-metrics-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .cvd-metric-box-full {
+      grid-column: span 2;
+    }
+
+    .swatch-card-header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  /* 600px+: Small tablets & large phones */
+  @media (min-width: 600px) {
+    .card-header {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .color-inputs-duo {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .auditor-quick-gates {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .metrics-split {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+  }
+
+  /* 680px+: Tablets in portrait */
+  @media (min-width: 680px) {
+    .presets-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cvd-matrix-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mockup-app-bar {
+      flex-wrap: nowrap;
+      padding: 12px 18px;
+      gap: 16px;
+    }
+
+    .mockup-brand-logo {
+      order: 1;
+    }
+
+    .mockup-nav-links {
+      order: 2;
+      width: auto;
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .mockup-user-avatar {
+      order: 3;
+      margin-left: 0;
+    }
+
+    .mockup-kpi-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mockup-content-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .cvd-audit-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* 768px+: Regular tablets */
+  @media (min-width: 768px) {
+    .studio-wrapper {
+      gap: 22px;
+      margin: 20px 0 56px 0;
+    }
+
+    .glass-panel {
+      padding: 20px;
+    }
+
+    .auditor-panel, .token-exporter-panel {
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .studio-top-toolbar {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      gap: 12px;
+    }
+
+    .toolbar-left, .toolbar-right {
+      flex-direction: row;
+      align-items: center;
+      width: auto;
+      gap: 12px;
+    }
+
+    .toolbar-right {
+      display: flex;
+    }
+
+    .health-status-badge, .gamut-summary-pill, .btn-action-pill {
+      width: auto;
+      font-size: 12px;
+      padding: 6px 14px;
+    }
+
+    .wheel-card-box, .palette-card-box {
+      padding: 20px;
+      gap: 16px;
+    }
+
+    .wheel-interactive-stage {
+      width: 260px;
+      height: 260px;
+    }
+
+    .cvd-modes-buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      overflow-x: visible;
+    }
+
+    .feature-action-row {
+      flex-direction: row;
+      width: auto;
+    }
+
+    .mockup-btn-brand, .mockup-btn-outline {
+      width: auto;
+    }
+
+    .form-input-wrapper {
+      flex-direction: row;
+      width: auto;
+    }
+
+    .mockup-input-btn {
+      width: auto;
+    }
+  }
+
+  /* 960px+: Tablets in landscape & small laptops */
+  @media (min-width: 960px) {
+    .presets-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cvd-matrix-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mockup-content-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* 1080px+: Desktop displays */
+  @media (min-width: 1080px) {
+    .studio-main-grid {
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+    }
+
+    .wheel-interactive-stage {
+      width: 280px;
+      height: 280px;
+    }
+
+    .auditor-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .glass-panel {
+      padding: 24px;
+    }
+
+    .wheel-card-box, .palette-card-box {
+      padding: 24px;
+      gap: 18px;
+    }
+
+    .auditor-panel, .token-exporter-panel {
+      padding: 24px;
+      gap: 24px;
+    }
+
+    .audit-subpanel {
+      padding: 20px;
+      gap: 16px;
+    }
+  }
+
+  /* 1280px+: Large desktop displays */
+  @media (min-width: 1280px) {
+    .presets-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .cvd-matrix-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .cvd-audit-cards-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

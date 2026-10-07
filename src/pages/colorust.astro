@@ -1,0 +1,340 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import ColorStudioIsland from '../components/colorust/ColorStudioIsland.astro';
+import '../styles/global.css';
+
+const pageTitle = "colorust · Perceptual Color Science Engine · Jonas Montero";
+const pageDesc = "Interactive OKLCH color wheel, harmonic palette generator, APCA contrast auditor, and spectral color-vision deficiency simulator.";
+---
+
+<Layout title={pageTitle} description={pageDesc}>
+  <div class="colorust-root">
+    <!-- Top Navigation Breadcrumbs & Section Anchors -->
+    <header class="app-header">
+      <div class="breadcrumb">
+        <a href="/" class="crumb-link">jonasmontero.com</a>
+        <span class="crumb-sep">/</span>
+        <a href="/#projectsList" class="crumb-link">projects</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-current">colorust</span>
+      </div>
+
+      <div class="header-nav-anchors">
+        <a href="#aura-studio-app" class="nav-anchor active">Studio</a>
+        <a href="#cvd-matrix-section" class="nav-anchor">CVD Matrix</a>
+        <a href="#live-ui-section" class="nav-anchor">Live UI</a>
+        <a href="#auditor-section" class="nav-anchor">Contrast Auditor</a>
+        <a href="#token-exporter-section" class="nav-anchor">Token Exporter</a>
+      </div>
+
+      <div class="header-actions">
+        <a href="https://github.com/jonasmontero/colorust" target="_blank" rel="noopener noreferrer" class="btn-subtle">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="/" class="btn-subtle" title="Press Escape to exit">
+          <span>Back</span>
+          <span class="arrow-key">ESC</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="studio-container">
+      <section class="hero-section">
+        <div class="hero-badge">
+          Perceptual Color Science Engine
+        </div>
+        <h1 class="hero-title">
+          Perceptual Palette Studio & <span class="gradient-text">Accessibility Auditor</span>
+        </h1>
+        <p class="hero-desc">
+          Engineered with OKLCH uniform color space, CIEDE2000 perceptual delta, and WCAG 3.0 APCA readability algorithms. Derive production-ready design tokens in seconds.
+        </p>
+      </section>
+
+      <!-- Unified Master Color Studio (Color Wheel, Palette, CVD Matrix, Live UI, Auditor, Tokens) -->
+      <ColorStudioIsland />
+    </main>
+
+    <Footer />
+  </div>
+</Layout>
+
+<script>
+  // Keyboard Shortcut: ESC to return home
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
+        return;
+      }
+      window.location.href = '/';
+    }
+  });
+
+  // Highlight active anchor on scroll
+  const navAnchors = document.querySelectorAll('.header-nav-anchors .nav-anchor');
+  const sections = [
+    document.getElementById('aura-studio-app'),
+    document.getElementById('cvd-matrix-section'),
+    document.getElementById('live-ui-section'),
+    document.getElementById('auditor-section'),
+    document.getElementById('token-exporter-section'),
+  ];
+
+  window.addEventListener('scroll', () => {
+    const scrollPos = window.scrollY + 200;
+    sections.forEach((sec, idx) => {
+      if (sec) {
+        const top = sec.offsetTop;
+        const height = sec.offsetHeight;
+        if (scrollPos >= top && scrollPos < top + height) {
+          navAnchors.forEach((a) => a.classList.remove('active'));
+          navAnchors[idx]?.classList.add('active');
+        }
+      }
+    });
+  }, { passive: true });
+</script>
+
+<style>
+  :root {
+    --brand-primary: #3B82F6;
+    --brand-light: #60A5FA;
+    --bg-app: #000000;
+    --bg-surface: #0A0A0A;
+    --bg-surface-elevated: #111111;
+    --bg-surface-glass: rgba(10, 10, 10, 0.85);
+    --border-subtle: #222222;
+    --text-primary: #FFFFFF;
+    --text-secondary: #888888;
+    --text-muted: #555555;
+    --text-on-accent: #FFFFFF;
+    --swatch-ink-dark: #0A0A0A;
+    --swatch-ink-light: #FFFFFF;
+    --color-success: #10B981;
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
+    --color-info: #0284C7;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+  }
+
+  .colorust-root {
+    background-color: #000000;
+    color: #FFFFFF;
+    min-height: 100vh;
+    font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  }
+
+  .studio-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px 80px 20px;
+  }
+
+  /* Header Bar */
+  .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid #1A1A1A;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  }
+
+  .crumb-link {
+    color: #888888;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .crumb-link:hover {
+    color: #FFFFFF;
+  }
+
+  .crumb-sep {
+    color: #444444;
+  }
+
+  .crumb-current {
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .header-nav-anchors {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #0D0D0D;
+    padding: 4px;
+    border-radius: var(--radius-full);
+    border: 1px solid #222222;
+  }
+
+  .nav-anchor {
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #888888;
+    text-decoration: none;
+    border-radius: var(--radius-full);
+    transition: all 0.15s ease;
+  }
+
+  .nav-anchor:hover {
+    color: #FFFFFF;
+  }
+
+  .nav-anchor.active {
+    background: #222222;
+    color: #FFFFFF;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-subtle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: #888888;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    border: 1px solid #222222;
+    background: #0A0A0A;
+    transition: all 0.15s ease;
+  }
+
+  .btn-subtle:hover {
+    color: #FFFFFF;
+    border-color: #444444;
+  }
+
+  .arrow-key {
+    font-family: var(--font-mono, monospace);
+    font-size: 10px;
+    background: #1A1A1A;
+    border: 1px solid #333333;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #AAAAAA;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    text-align: center;
+    padding: 48px 0 24px 0;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    background: color-mix(in srgb, var(--brand-primary, #3B82F6) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand-primary, #3B82F6) 30%, transparent);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-light, #60A5FA);
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #EC4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 860px) {
+    .header-nav-anchors {
+      display: none;
+    }
+
+    .app-header {
+      padding: 10px 14px;
+      gap: 8px;
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      gap: 5px;
+    }
+
+    .header-actions {
+      gap: 6px;
+    }
+
+    .btn-subtle {
+      padding: 5px 9px;
+      font-size: 11.5px;
+      gap: 4px;
+    }
+
+    .btn-subtle .arrow-key {
+      display: none;
+    }
+
+    .studio-container {
+      padding: 0 12px 60px 12px;
+    }
+
+    .hero-section {
+      padding: 20px 0 12px 0;
+    }
+
+    .hero-title {
+      font-size: 24px;
+    }
+
+    .hero-desc {
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .breadcrumb .crumb-link:first-child,
+    .breadcrumb .crumb-sep:first-of-type {
+      display: none;
+    }
+  }
+</style>
