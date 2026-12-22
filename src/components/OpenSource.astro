@@ -1,0 +1,114 @@
+---
+interface Project {
+  name: string;
+  description: string;
+  stack: string;
+  url: string;
+  external: boolean;
+}
+
+const projects: Project[] = [
+  {
+    name: 'lead-phone-validator',
+    description: 'Phone number normalization for lead intake: E.164, area code directories, the Brazilian ninth digit, and WhatsApp link building, over a REST API.',
+    stack: 'Go · E.164 · REST',
+    url: 'https://github.com/jonasmontero/lead-phone-validator',
+    external: true,
+  },
+  {
+    name: 'vps-bootstrap',
+    description: 'Idempotent provisioning for an Ubuntu 24.04 server: SSH hardening, firewall, Fail2ban, Docker and Caddy with automatic TLS, with a test harness.',
+    stack: 'Shell · Docker · Caddy',
+    url: 'https://github.com/jonasmontero/vps-bootstrap',
+    external: true,
+  },
+  {
+    name: 'colorust',
+    description: 'Color contrast auditor and palette studio (OKLCH, APCA, WCAG). Runs in the browser.',
+    stack: 'Rust · Wasm · live demo',
+    url: '/colorust',
+    external: false,
+  },
+];
+---
+
+<section class="os-section" aria-labelledby="os-heading">
+  <h2 id="os-heading" class="section-title">Open source</h2>
+  <ul class="os-list">
+    {projects.map((p) => (
+      <li>
+        <a
+          href={p.url}
+          class="os-row"
+          {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          <span class="os-name">{p.name}</span>
+          <span class="os-desc">{p.description}</span>
+          <span class="os-stack">{p.stack}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .os-section {
+    margin-bottom: 50px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  .os-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .os-row {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #161616;
+    text-decoration: none;
+    color: inherit;
+    align-items: baseline;
+  }
+
+  .os-row:hover .os-name {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+
+  .os-name {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .os-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .os-stack {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-subtle);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .os-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

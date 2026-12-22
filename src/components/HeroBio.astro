@@ -1,11 +1,18 @@
 ---
 ---
 
-<section class="bio-section" aria-label="Introduction">
+<section class="bio-section" aria-labelledby="hero-heading">
+  <h1 id="hero-heading" class="hero-title">
+    Phone and messaging systems that keep working, and don't get abused.
+  </h1>
   <p class="bio-text">
-    I build developer tooling, color-science runtimes, and backend services. 
-    My work spans <strong>Rust</strong>, <strong>C++</strong>, <strong>Go</strong>, and <strong>WebAssembly</strong>, 
-    along with <strong>Model Context Protocol (MCP)</strong> integrations for AI developer workflows.
+    I build and fix <strong>IVRs</strong>, <strong>voice agents</strong>, <strong>SMS</strong> and
+    <strong>lead intake</strong> on <strong>Twilio</strong>, <strong>VAPI</strong> and <strong>n8n</strong>
+    for businesses that can't afford to lose a call. I also find what breaks before your customers do:
+    fragile flows, leaked credentials, and the toll fraud that turns a phone line into a bill.
+  </p>
+  <p class="bio-text">
+    Today I run the communications and operations platform of a US home-service company, end to end.
   </p>
 </section>
 
@@ -14,10 +21,27 @@
     margin-bottom: 36px;
   }
 
+  .hero-title {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    color: var(--text);
+    margin-bottom: 16px;
+    max-width: 720px;
+  }
+
+  @media (max-width: 600px) {
+    .hero-title {
+      font-size: 24px;
+    }
+  }
+
   .bio-text {
     font-size: 17px;
     line-height: 1.65;
     color: #CCCCCC;
+    margin-bottom: 12px;
   }
 
   .bio-text strong {

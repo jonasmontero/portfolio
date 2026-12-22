@@ -2,26 +2,25 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import HeroBio from '../components/HeroBio.astro';
-import BentoStats from '../components/BentoStats.astro';
-import ProjectsSection from '../components/ProjectsSection.astro';
-import ArchitectureTimeline from '../components/ArchitectureTimeline.astro';
-import RecentArticles from '../components/RecentArticles.astro';
+import Services from '../components/Services.astro';
+import CaseStudies from '../components/CaseStudies.astro';
+import HowIWork from '../components/HowIWork.astro';
+import OpenSource from '../components/OpenSource.astro';
+import ContactCta from '../components/ContactCta.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
-
-const pageTitle = "Jonas Montero — Software Engineer · Systems, Backend & Developer Tooling";
-const pageDesc = "Software Engineer focused on systems programming, developer tooling, and backend services with Rust, C++, Go, and WebAssembly.";
 ---
 
-<Layout title={pageTitle} description={pageDesc}>
+<Layout>
   <div class="container">
     <Header />
     <main id="main-content">
       <HeroBio />
-      <BentoStats />
-      <ProjectsSection />
-      <RecentArticles />
-      <ArchitectureTimeline />
+      <Services />
+      <CaseStudies />
+      <HowIWork />
+      <OpenSource />
+      <ContactCta />
     </main>
     <Footer />
   </div>

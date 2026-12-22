@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { site } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<Layout title={`${title} | ${site.name}`} noindex>
+  <div class="container">
+    <Header />
+    <main id="main-content" class="result">
+      <h1 class="result-title">{title}</h1>
+      <slot />
+    </main>
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  .result {
+    max-width: 640px;
+    margin-bottom: 80px;
+  }
+
+  .result-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    margin-bottom: 12px;
+  }
+
+  .result :global(p) {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .result :global(a) {
+    color: var(--text);
+  }
+</style>

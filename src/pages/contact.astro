@@ -1,0 +1,150 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, contactHref } from '../data/site';
+import '../styles/global.css';
+---
+
+<Layout title={`Contact | ${site.name}`} description="Describe what is happening with your phone, SMS or lead intake system. I reply in writing.">
+  <div class="container">
+    <Header />
+    <main id="main-content" class="contact">
+      <h1 class="contact-title">Tell me what is happening</h1>
+      <p class="contact-lead">
+        A phone flow that drops callers, a Twilio bill that jumped, leads that never reach the CRM.
+        Describe it in your own words. I reply in writing, usually within one business day, with what
+        I would check first.
+      </p>
+
+      <form class="contact-form" method="post" action="/api/contact">
+        <label>
+          <span>Name</span>
+          <input name="name" type="text" required maxlength="120" autocomplete="name" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" required maxlength="254" autocomplete="email" />
+        </label>
+        <label>
+          <span>Company <em>(optional)</em></span>
+          <input name="company" type="text" maxlength="160" autocomplete="organization" />
+        </label>
+        <label>
+          <span>What is going on?</span>
+          <textarea name="message" required minlength="10" maxlength="5000" rows="7"></textarea>
+        </label>
+
+        <!-- Honeypot. Hidden from people and screen readers; bots fill it in. -->
+        <div class="hp" aria-hidden="true">
+          <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <button type="submit" class="contact-submit">Send message</button>
+      </form>
+
+      <p class="contact-alt">
+        Prefer email? Write to <a href={contactHref}>{site.contactEmail}</a>.
+      </p>
+    </main>
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  .contact {
+    max-width: 640px;
+    margin-bottom: 60px;
+  }
+
+  .contact-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    margin-bottom: 12px;
+  }
+
+  .contact-lead {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .contact-form em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 10px 12px;
+    width: 100%;
+  }
+
+  .contact-form textarea {
+    resize: vertical;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--border-focus);
+  }
+
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .contact-submit {
+    align-self: flex-start;
+    background: #FFFFFF;
+    color: #000000;
+    border: 0;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .contact-submit:hover {
+    background: #E0E0E0;
+  }
+
+  .contact-alt {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .contact-alt a {
+    color: var(--text);
+  }
+</style>

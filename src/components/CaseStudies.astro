@@ -1,0 +1,141 @@
+---
+import { getCollection } from 'astro:content';
+
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="cases-section" id="cases" aria-labelledby="cases-heading">
+  <div class="section-bar">
+    <h2 id="cases-heading" class="section-title">Case studies</h2>
+    <span class="section-note">Real systems in production. Client details anonymized.</span>
+  </div>
+
+  <div class="cards">
+    {cases.map((c) => (
+      <a href={`/cases/${c.id}`} class="card">
+        <div class="card-info">
+          <h3 class="card-title">{c.data.title}</h3>
+          <p class="card-desc">{c.data.summary}</p>
+          <p class="card-outcome">{c.data.outcome}</p>
+        </div>
+        <div class="card-right">
+          <span class="tech-pill">{c.data.stack}</span>
+          <span class="arrow-icon" aria-hidden="true">→</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .cases-section {
+    margin-bottom: 50px;
+    scroll-margin-top: 24px;
+  }
+
+  .section-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+
+  .section-note {
+    font-size: 12px;
+    color: var(--text-subtle);
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.15s ease;
+    gap: 16px;
+  }
+
+  .card:hover {
+    background: #121212;
+    border-color: #444444;
+    transform: translateY(-1px);
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.45;
+  }
+
+  .card-outcome {
+    font-size: 13px;
+    color: var(--brand-emerald);
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+
+  .card-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  .tech-pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .arrow-icon {
+    color: var(--text-subtle);
+    font-size: 14px;
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+
+  .card:hover .arrow-icon {
+    color: #FFFFFF;
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 640px) {
+    .card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .card-right {
+      width: 100%;
+      justify-content: space-between;
+      white-space: normal;
+    }
+  }
+</style>

@@ -1,16 +1,19 @@
 ---
+import { site, contactHref } from '../data/site';
+
 const currentYear = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <div class="footer-left">
-    <span>© {currentYear} Jonas Montero. Built with Astro & TypeScript.</span>
+    <span>© {currentYear} {site.name}</span>
   </div>
-  <nav class="footer-links" aria-label="Footer Navigation">
-    <a href="https://github.com/jonasmontero" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="https://linkedin.com/in/jonasmontero" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="/#cases">Case studies</a>
+    <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a href="/llms.txt" target="_blank">llms.txt</a>
-    <a href="mailto:jonasmontero@users.noreply.github.com">Email</a>
+    <a href={contactHref}>Email</a>
   </nav>
 </footer>
 
@@ -31,6 +34,7 @@ const currentYear = new Date().getFullYear();
   .footer-links {
     display: flex;
     gap: 16px;
+    flex-wrap: wrap;
   }
 
   .footer-links a {

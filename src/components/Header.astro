@@ -1,27 +1,20 @@
 ---
+import { site, contactPage } from '../data/site';
 ---
 
 <header class="header">
-  <div class="profile-meta">
+  <a href="/" class="profile-meta">
     <div class="avatar-cube" aria-hidden="true">JM</div>
     <div class="name-title">
-      <h1 class="main-heading">Jonas Montero</h1>
-      <p class="role-subtitle">Software Engineer · Systems, Backend & Developer Tooling</p>
+      <p class="main-heading">{site.name}</p>
+      <p class="role-subtitle">{site.role}</p>
     </div>
-  </div>
-  <nav class="header-actions" aria-label="Social and contact links">
-    <a href="/blog" class="btn-action">
-      Writing
-    </a>
-    <a href="https://github.com/jonasmontero" target="_blank" rel="noopener noreferrer" class="btn-action">
-      GitHub
-    </a>
-    <a href="https://linkedin.com/in/jonasmontero" target="_blank" rel="noopener noreferrer" class="btn-action">
-      LinkedIn
-    </a>
-    <a href="mailto:jonasmontero@users.noreply.github.com" class="btn-action primary">
-      Contact
-    </a>
+  </a>
+  <nav class="header-actions" aria-label="Main navigation">
+    <a href="/#cases" class="btn-action">Case studies</a>
+    <a href={site.github} target="_blank" rel="noopener noreferrer" class="btn-action">GitHub</a>
+    <a href={site.linkedin} target="_blank" rel="noopener noreferrer" class="btn-action">LinkedIn</a>
+    <a href={contactPage} class="btn-action primary">Contact</a>
   </nav>
 </header>
 
@@ -41,6 +34,8 @@
     display: flex;
     align-items: center;
     gap: 16px;
+    text-decoration: none;
+    color: inherit;
   }
 
   .avatar-cube {
@@ -75,6 +70,7 @@
     display: flex;
     gap: 10px;
     align-items: center;
+    flex-wrap: wrap;
   }
 
   .btn-action {

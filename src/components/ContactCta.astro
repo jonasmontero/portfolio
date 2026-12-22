@@ -1,0 +1,54 @@
+---
+import { contactPage } from '../data/site';
+---
+
+<section class="cta" aria-labelledby="cta-heading">
+  <h2 id="cta-heading" class="cta-title">A phone flow that keeps breaking? A Twilio bill you don't trust?</h2>
+  <p class="cta-text">
+    Write to me describing what is happening. I will reply in writing with what I would check first,
+    before any commitment.
+  </p>
+  <a href={contactPage} class="cta-button">Get in touch</a>
+</section>
+
+<style>
+  .cta {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 50px;
+  }
+
+  .cta-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .cta-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+    max-width: 640px;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: #FFFFFF;
+    color: #000000;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+
+  .cta-button:hover {
+    background: #E0E0E0;
+  }
+</style>

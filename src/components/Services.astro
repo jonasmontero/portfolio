@@ -1,0 +1,87 @@
+---
+interface Service {
+  label: string;
+  title: string;
+  body: string;
+}
+
+const services: Service[] = [
+  {
+    label: 'Build or rescue',
+    title: 'Phone & messaging flows',
+    body: 'IVRs, voice agents, SMS and lead intake on Twilio, VAPI and n8n. New builds, or an inherited flow made reliable again.',
+  },
+  {
+    label: 'Fixed-price review',
+    title: 'Twilio security',
+    body: 'Toll fraud exposure, leaked or over-powered credentials, missing spend limits and geo permissions. A written report and the fixes.',
+  },
+  {
+    label: 'Deployed per company',
+    title: 'Operations platforms',
+    body: 'Scheduling, inbox, telephony, automation and reporting for home-service companies, installed and run for one business at a time.',
+  },
+];
+---
+
+<section class="bento-grid" aria-label="Services">
+  {services.map((s) => (
+    <article class="bento-card">
+      <span class="bento-label">{s.label}</span>
+      <h2 class="bento-value">{s.title}</h2>
+      <p class="bento-subtext">{s.body}</p>
+    </article>
+  ))}
+</section>
+
+<style>
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+
+  @media (max-width: 768px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .bento-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .bento-card:hover {
+    border-color: var(--border-focus);
+    transform: translateY(-2px);
+  }
+
+  .bento-label {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .bento-value {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .bento-subtext {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+interface Item {
+  tag: string;
+  heading: string;
+  body: string;
+}
+
+const items: Item[] = [
+  {
+    tag: 'Writing first',
+    heading: 'Async, documented, in your language',
+    body: 'Scope, progress and handover happen in writing, in English, Spanish or Portuguese. You get a record of every decision, not a memory of a call.',
+  },
+  {
+    tag: 'Fixed scope',
+    heading: 'Priced by outcome, not by the hour',
+    body: 'A review or a build has a defined result and a price agreed up front. Faster delivery is your gain, not a smaller invoice for me.',
+  },
+  {
+    tag: 'Verified',
+    heading: 'Tested before it is handed over',
+    body: 'Automated tests, screens checked in a real browser, and spend and failure alerts in place before anything goes live.',
+  },
+  {
+    tag: 'Yours',
+    heading: 'You own everything',
+    body: 'Code, credentials, flows and documentation stay in your accounts. Nothing depends on me to keep running.',
+  },
+];
+---
+
+<section class="timeline-section" aria-labelledby="how-heading">
+  <h2 id="how-heading" class="section-title">How I work</h2>
+
+  <div class="timeline">
+    {items.map((i) => (
+      <article class="timeline-item">
+        <div class="timeline-tag">{i.tag}</div>
+        <div class="timeline-content">
+          <h3 class="timeline-heading">{i.heading}</h3>
+          <p class="timeline-desc">{i.body}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="location">Based in Argentina (UTC-3), with working hours that overlap the US business day.</p>
+</section>
+
+<style>
+  .timeline-section {
+    margin-bottom: 50px;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #161616;
+  }
+
+  @media (max-width: 600px) {
+    .timeline-item {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+
+  .timeline-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-subtle);
+    font-weight: 500;
+  }
+
+  .timeline-heading {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .location {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-subtle);
+  }
+</style>

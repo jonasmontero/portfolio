@@ -1,82 +1,60 @@
 ---
+import { site } from '../data/site';
+
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
 const {
-  title = "Jonas Montero — Software Engineer · Systems, Backend & Developer Tooling",
-  description = "Software Engineer focused on systems programming, developer tooling, and backend services with Rust, C++, Go, and WebAssembly.",
+  title = `${site.name} | ${site.role}`,
+  description = site.description,
   image = "/favicon.svg",
+  noindex = false,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://jonasmontero.com");
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || site.url);
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://jonasmontero.com/#person",
-      "name": "Jonas Montero",
-      "jobTitle": "Software Engineer · Systems, Backend & Developer Tooling",
-      "url": "https://jonasmontero.com",
-      "sameAs": [
-        "https://github.com/jonasmontero",
-        "https://linkedin.com/in/jonasmontero"
-      ],
+      "@id": `${site.url}/#person`,
+      "name": site.name,
+      "jobTitle": site.role,
+      "url": site.url,
+      "sameAs": [site.github, site.linkedin],
       "knowsAbout": [
-        "Rust",
-        "C++",
-        "Go",
-        "TypeScript",
-        "WebAssembly",
-        "Model Context Protocol (MCP)",
-        "Linux Server Provisioning",
-        "Perceptual Color Science (OKLCH, APCA)",
-        "Distributed Systems"
+        "Twilio Programmable Voice",
+        "Twilio Studio",
+        "IVR design",
+        "SMS and messaging",
+        "Toll fraud prevention",
+        "VAPI voice agents",
+        "n8n automation",
+        "Laravel",
+        "PostgreSQL",
+        "Linux server operations",
+        "Web application security testing",
+        "Model Context Protocol (MCP)"
       ]
     },
     {
       "@type": "ProfilePage",
-      "@id": "https://jonasmontero.com/#webpage",
-      "url": "https://jonasmontero.com",
+      "@id": `${site.url}/#webpage`,
+      "url": site.url,
       "name": title,
       "isPartOf": {
         "@type": "WebSite",
-        "@id": "https://jonasmontero.com/#website",
-        "url": "https://jonasmontero.com",
-        "name": "Jonas Montero Portfolio"
+        "@id": `${site.url}/#website`,
+        "url": site.url,
+        "name": site.name
       },
-      "about": {
-        "@id": "https://jonasmontero.com/#person"
-      },
+      "about": { "@id": `${site.url}/#person` },
       "description": description
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "name": "rustbook",
-      "codeRepository": "https://github.com/jonasmontero/rustbook-ds",
-      "programmingLanguage": "Rust",
-      "author": { "@id": "https://jonasmontero.com/#person" },
-      "description": "Component isolation engine in Rust and WebAssembly with Axum static file server and Model Context Protocol (MCP) server."
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "name": "colorust",
-      "codeRepository": "https://github.com/jonasmontero/colorust",
-      "programmingLanguage": "Rust",
-      "author": { "@id": "https://jonasmontero.com/#person" },
-      "description": "Color-science engine implementing OKLCH, APCA (Lc), and spectral CVD simulation matrices in Rust and WebAssembly."
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "name": "vps-bootstrap",
-      "codeRepository": "https://github.com/jonasmontero/vps-bootstrap",
-      "programmingLanguage": "Shell",
-      "author": { "@id": "https://jonasmontero.com/#person" },
-      "description": "Automated server provisioning suite for Ubuntu 24.04 LTS with SSH key hardening, UFW firewall, Fail2ban, Docker, and Caddy TLS."
     }
   ]
 };
@@ -94,7 +72,10 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />

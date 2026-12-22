@@ -6,26 +6,26 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
-  pubDate: Date;
+  pubDate?: Date;
   updatedDate?: Date;
+  backHref?: string;
+  backLabel?: string;
   heroImage?: string;
   tags?: string[];
 }
 
-const { title, description, pubDate, heroImage, tags = [] } = Astro.props;
+const { title, description, pubDate, heroImage, tags = [], backHref = '/blog', backLabel = 'Back to Writing' } = Astro.props;
 
-const formattedDate = new Intl.DateTimeFormat('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-}).format(pubDate);
+const formattedDate = pubDate
+  ? new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).format(pubDate)
+  : null;
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": title,
   "description": description,
-  "datePublished": pubDate.toISOString(),
+  ...(pubDate ? { "datePublished": pubDate.toISOString() } : {}),
   "author": {
     "@type": "Person",
     "name": "Jonas Montero",
@@ -38,13 +38,13 @@ const articleSchema = {
 };
 ---
 
-<Layout title={`${title} — Jonas Montero`} description={description} image={heroImage}>
+<Layout title={`${title} | Jonas Montero`} description={description} image={heroImage}>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
   
   <div class="container">
     <nav class="post-nav" aria-label="Breadcrumbs">
-      <a href="/blog" class="back-link">
-        <span aria-hidden="true">←</span> Back to Writing
+      <a href={backHref} class="back-link">
+        <span aria-hidden="true">←</span> {backLabel}
       </a>
       <a href="/" class="home-link">Home</a>
     </nav>
@@ -52,7 +52,7 @@ const articleSchema = {
     <main id="main-content" class="post-container">
       <header class="post-header">
         <div class="post-meta">
-          <time datetime={pubDate.toISOString()} class="post-date">{formattedDate}</time>
+          {pubDate && <time datetime={pubDate.toISOString()} class="post-date">{formattedDate}</time>}
           {tags.length > 0 && (
             <div class="post-tags">
               {tags.map((tag) => (
@@ -74,6 +74,7 @@ const articleSchema = {
       <article class="prose">
         <slot />
       </article>
+      <slot name="after" />
     </main>
 
     <Footer />

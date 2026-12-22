@@ -1,0 +1,15 @@
+---
+import ContactResult from '../../components/ContactResult.astro';
+import { site, contactHref } from '../../data/site';
+---
+
+<ContactResult title="Message not sent">
+  <p>
+    Something stopped it: a field was missing, too many messages came from your connection in the
+    last hour, or delivery failed on my side.
+  </p>
+  <p>
+    <a href="/contact">Try the form again</a>, or write directly to
+    <a href={contactHref}>{site.contactEmail}</a>.
+  </p>
+</ContactResult>

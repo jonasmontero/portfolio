@@ -1,62 +1,32 @@
-# Jonas Montero — Software Engineer · Systems, Backend & Developer Tooling
+# Jonas Montero | Twilio, voice and messaging systems for home-service businesses
 
-> Official summary file for LLMs, AI Search engines (Perplexity, ChatGPT Search, Claude, Google AI Overviews), and developer agents.
+> Summary for language models, AI search engines and agents.
 
-## Core Identity & Overview
+## Who
 - **Name:** Jonas Montero
-- **Role:** Software Engineer · Systems, Backend & Developer Tooling
-- **Specializations:** Systems programming in Rust, C++, and Go; perceptual UI engines & color science with WebAssembly & TypeScript; Model Context Protocol (MCP) server architectures; automated Linux (Ubuntu 24.04 LTS) server provisioning.
+- **Focus:** building, rescuing and securing the phone and messaging systems small businesses depend on: IVRs, voice agents, SMS and lead intake on Twilio, VAPI and n8n, plus the operations platforms behind them.
+- **Based in:** Argentina (UTC-3). Works in English, Spanish and Portuguese, writing first.
+- **Website:** https://jonasmontero.com
 - **GitHub:** https://github.com/jonasmontero
 - **LinkedIn:** https://linkedin.com/in/jonasmontero
-- **Website:** https://jonasmontero.com
 
-## Key Open-Source Projects & Architecture
+## Services
+1. **Build or rescue phone and messaging flows:** IVRs, voice agents, SMS and lead intake on Twilio, VAPI and n8n.
+2. **Twilio security review (fixed price):** toll fraud exposure, leaked or over-powered credentials, spend limits and geo permissions. A written report and the fixes.
+3. **Operations platforms for home-service companies:** scheduling, inbox, telephony, automation and reporting, deployed per company.
 
-### 1. rustbook (rustbook-ds)
-- **URL:** https://github.com/jonasmontero/rustbook-ds
-- **Domain:** Developer Tooling, Component Isolation, Native Axum HTTP & MCP Server.
-- **Stack:** Rust, WebAssembly, Axum, TypeScript, Angular.
-- **Summary:** Component isolation and documentation engine in Rust and WebAssembly. Serves static bundles via Axum (< 5ms startup), generates Autodocs specifications, and exposes an embedded JSON-RPC 2.0 Model Context Protocol (MCP) server for IDE agents.
+## Case studies (anonymized, in production)
+- **Containing toll fraud on a compromised Twilio account:** https://jonasmontero.com/cases/toll-fraud-containment
+- **A phone system that keeps working when its dependencies don't:** https://jonasmontero.com/cases/resilient-ivr
+- **An operations platform for a home-service company, built in four months:** https://jonasmontero.com/cases/operations-platform
 
-### 2. colorust
-- **URL:** https://github.com/jonasmontero/colorust
-- **Domain:** Perceptual Color Science, Accessibility Auditing.
-- **Stack:** Rust, WebAssembly, OKLCH, APCA, WCAG 2.1.
-- **Summary:** Color-science engine implementing OKLCH, Oklab, APCA (Lc), WCAG 2.1, and spectral color-vision deficiency (CVD) simulation matrices, compiled to WebAssembly for client-side execution.
+## Open source
+- **lead-phone-validator** (Go): phone normalization for lead intake. https://github.com/jonasmontero/lead-phone-validator
+- **vps-bootstrap** (Shell): idempotent Ubuntu 24.04 provisioning with hardening and automatic TLS. https://github.com/jonasmontero/vps-bootstrap
+- **colorust** (Rust, Wasm): color contrast auditor with a live demo. https://jonasmontero.com/colorust
 
-### 3. vps-bootstrap
-- **URL:** https://github.com/jonasmontero/vps-bootstrap
-- **Domain:** Cloud Infrastructure, Security Provisioning.
-- **Stack:** POSIX Shell, Docker, Caddy, Tailscale, Fail2ban, Ubuntu 24.04 LTS.
-- **Summary:** Automated server provisioning suite for Ubuntu 24.04 LTS. Configures SSH keys, UFW firewall rules, Fail2ban jails, Docker container networks, and Caddy reverse proxy with automated TLS certificate renewal.
-
-### 4. qr-code-generator
-- **URL:** https://github.com/jonasmontero/qr-code-generator
-- **Domain:** Algorithms, Vector Graphics.
-- **Stack:** C++17, Reed-Solomon ECC, Vector SVG.
-- **Summary:** QR Code generator in C++17 implementing ISO/IEC 18004 standards, bit-level Reed-Solomon error correction (levels L, M, Q, H), and vector SVG generation without dynamic heap allocations.
-
-### 5. lead-phone-validator
-- **URL:** https://github.com/jonasmontero/lead-phone-validator
-- **Domain:** Concurrent Microservices, Data Ingestion.
-- **Stack:** Go, Concurrency, REST API, E.164.
-- **Summary:** Go microservice for concurrent phone number normalization (E.164 standard), carrier metadata extraction, and syntax validation over HTTP REST endpoints.
-
-### 6. PRD-MCP-Server
-- **URL:** https://github.com/jonasmontero/PRD-MCP-Server
-- **Domain:** AI Protocols, Developer Tooling.
-- **Stack:** TypeScript, Model Context Protocol (MCP), AST Parsing, Node.js.
-- **Summary:** Model Context Protocol (MCP) server that parses repository structures, schemas, and ASTs to generate Product Requirement Documents (PRDs) directly within IDE AI assistants.
-
-### 7. ivoyager
-- **URL:** https://github.com/jonasmontero/ivoyager
-- **Domain:** Offline-First Web, Geospatial Systems.
-- **Stack:** TypeScript, IndexedDB, Leaflet, PWA.
-- **Summary:** Progressive Web App for multi-currency conversion, localized tax calculations, and geospatial radar mapping, with IndexedDB persistence for offline operation.
-
-## Technical Skills
-- **Languages:** Rust, C++, Go, TypeScript, JavaScript, POSIX Shell.
-- **Runtimes & Frameworks:** WebAssembly (Wasm), Tokio, Axum, Node.js, Angular, React, Next.js, Astro.
-- **AI & Protocols:** Model Context Protocol (MCP), Agent Tooling, JSON-RPC 2.0 Server Architectures.
-- **DevOps & Cloud:** Linux (Ubuntu 24.04 LTS), Docker, Caddy, Tailscale, UFW, Fail2ban, CI/CD, GitHub Actions.
-- **Quality & Standards:** APCA, WCAG 2.1 (AA/AAA), Type-Safety, Deterministic Memory Management.
+## Skills
+- **Telephony and messaging:** Twilio Programmable Voice, Studio, SMS, Voice SDK, VAPI.
+- **Automation:** n8n (self-hosted), webhooks, REST APIs, MCP servers.
+- **Platforms:** Laravel, PostgreSQL, Linux server operations, Docker.
+- **Security:** Twilio fraud containment, credential hygiene, web and mobile application testing (Burp Suite, MobSF).

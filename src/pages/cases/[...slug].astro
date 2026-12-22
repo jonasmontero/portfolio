@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import ContactCta from '../../components/ContactCta.astro';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases');
+  return cases.map((entry) => ({
+    params: { slug: entry.id },
+    props: entry,
+  }));
+}
+
+const entry = Astro.props;
+const { Content } = await render(entry);
+---
+
+<PostLayout
+  title={entry.data.title}
+  description={entry.data.summary}
+  tags={entry.data.tags}
+  backHref="/#cases"
+  backLabel="All case studies"
+>
+  <p class="outcome"><strong>Outcome:</strong> {entry.data.outcome}</p>
+  <Content />
+  <div class="cta-wrap" slot="after">
+    <ContactCta />
+  </div>
+</PostLayout>
+
+<style>
+  .outcome {
+    border-left: 2px solid var(--brand-emerald);
+    padding-left: 14px;
+    margin-bottom: 28px;
+  }
+
+  .cta-wrap {
+    margin-top: 40px;
+  }
+</style>
